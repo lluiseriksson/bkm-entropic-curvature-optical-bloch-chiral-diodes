@@ -16,6 +16,6 @@
 ## Three-Layer Verification Architecture
 
 - **Layer 1 (Lean 4.36.0, zero-Mathlib `Init`-only):** `lean -DwarningAsError=true lean/BkmEntropicCurvatureChiralDiodes.lean` — 32/32 non-tautological theorems (`thm01`–`thm32`), 0 `sorry`, 0 warnings, 0 custom axioms.
-- **Layer 2 (Zero-Float Exact $\mathbb{Q}(i)$ Python):** `python3 verify/verify_zero_float.py` — 6/6 suites PASS, `ZERO_FLOAT_AST_CLEAN`, deterministic certificate `verify/c28_exact_certificate.json` (`master_sha256 = ca2f9913e87528c56d63ceb8ccd5c310a024cf83f0f4cb2a46ec5f81573103bd`).
+- **Layer 2 (Zero-Float Exact $\mathbb{Q}(i)$ Python):** `python3 verify/verify_zero_float.py` — 6/6 suites PASS, `ZERO_FLOAT_AST_CLEAN`, deterministic certificate `verify/c28_exact_certificate.json` (`master_sha256 = 336e15dd89407ebba4755af81261441f8659ce6c7b85f8c4458c88e1a8d92ba6`).
 - **Layer 3 (Reproducible Benchmarks & Figures):** `python3 scripts/reproduce_numerics.py` and `python3 scripts/generate_figures.py`.
 - **Pytest suite:** `pytest -q tests/test_c28.py`

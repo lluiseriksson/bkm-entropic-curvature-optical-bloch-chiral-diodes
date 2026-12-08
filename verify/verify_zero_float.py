@@ -571,14 +571,15 @@ def build_tau_bochner_real(mus, tau):
     for p in range(k):
         for q in range(k):
             A[p][q] = ONE / Qi(Fraction(1), tau * (mus[q] - mus[p]))
-    # Compute G2c_hat = (1/2)[D_H, A] where (D_H)_{pp} = i*mus[p] => (G2c_hat)_{pq} = (i/2)*(mus[p]-mus[q])*A_{pq}
-    # Check exact rank-1 identity: A - 2*tau*G2c_hat == J_k!
+    # Compute G2c_hat = -(1/2)[D_H, A] where (D_H)_{pp} = i*mus[p] => (G2c_hat)_{pq} = (i/2)*(mus[q]-mus[p])*A_{pq}
+    # This exact sign matches direct operator-valued G2_coh(H) on M_N(C)_0 (Suite 5) via [L_r, X]^* [L_r, Y].
+    # Check exact rank-1 identity: A + 2*tau*G2c_hat == J_k!
     G2c = mat_zero(k, k)
     for p in range(k):
         for q in range(k):
-            G2c[p][q] = Qi(0, Fraction(1, 2) * (mus[p] - mus[q])) * A[p][q]
+            G2c[p][q] = Qi(0, Fraction(1, 2) * (mus[q] - mus[p])) * A[p][q]
     Jk = [[ONE for _ in range(k)] for _ in range(k)]
-    assert mat_eq(mat_sub(A, mat_scale(Fraction(2) * tau, G2c)), Jk), "A(tau) - 2*tau*G2c != J_k!"
+    assert mat_eq(mat_add(A, mat_scale(Fraction(2) * tau, G2c)), Jk), "A(tau) + 2*tau*G2c != J_k!"
 
     # Build real basis transform T (eliminating sqrt(2) on mu=0 via weight 2 on row 0)
     T = mat_zero(k, k)
@@ -618,12 +619,13 @@ def suite4_tau_bochner_realizations():
             Ar, Gr = build_tau_bochner_real(mus, tau)
             in_A = hermitian_inertia(Ar)
             assert in_A == (k, 0, 0), f"{name} tau={tau} not PD: {in_A}"
-            # Spectrum of A^{-1/2} G2c A^{-1/2} is (1/(2*tau)) * {-R_exp, +1^{x R_exp}}!
-            # Check G2c + (R_exp/(2*tau))*A >= 0 with nullity 1, and (1/(2*tau))*A - G2c >= 0 with nullity R_exp!
-            in_lo = hermitian_inertia(mat_add(Gr, mat_scale(Fraction(R_exp) / (2 * tau), Ar)))
-            in_hi = hermitian_inertia(mat_sub(mat_scale(Fraction(1) / (2 * tau), Ar), Gr))
-            assert in_lo == (k - 1, 1, 0), f"{name} tau={tau} lower spectrum mismatch: {in_lo}"
-            assert in_hi == (1, k - 1, 0), f"{name} tau={tau} upper spectrum mismatch: {in_hi}"
+            # Spectrum of A^{-1/2} G2c A^{-1/2} is (1/(2*tau)) * {-1^{x R_exp}, +R_exp^{x 1}}!
+            # (Matching Suite 5 where S_full = S_tilde \otimes I_N multiplies multiplicities by N!)
+            # Check G2c + (1/(2*tau))*A >= 0 with nullity R_exp, and (R_exp/(2*tau))*A - G2c >= 0 with nullity 1!
+            in_lo = hermitian_inertia(mat_add(Gr, mat_scale(Fraction(1) / (2 * tau), Ar)))
+            in_hi = hermitian_inertia(mat_sub(mat_scale(Fraction(R_exp) / (2 * tau), Ar), Gr))
+            assert in_lo == (1, k - 1, 0), f"{name} tau={tau} lower spectrum mismatch: {in_lo}"
+            assert in_hi == (k - 1, 1, 0), f"{name} tau={tau} upper spectrum mismatch: {in_hi}"
         witnesses.append({"name": name, "N": N, "k": k, "R_exact_all_tau": R_exp, "taus_certified": ["1", "2", "5"]})
     return {"witnesses": witnesses}
 
