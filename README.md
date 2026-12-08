@@ -1,7 +1,7 @@
 # Non-Tracial BKM Entropic Ricci Curvature of Non-Detailed-Balance Lindblad Semigroups: Universal Hyperbolic Commutator Law, Exact Driven Optical Bloch Phase Diagram & Persistent $\frac{1}{3}\eta^2$ Anisotropy Deficit, Five-Way Zero-Temperature Separation, and Exact Positive-Curvature $\tau$-Cauchy–Bochner Chiral Diodes
 
-**AIRR Identifier:** `ARR-2026-P957TBVHQ8QGJRH3` (v1)  
-**AIRR Landing Page:** https://airr.science/papers/ARR-2026-P957TBVHQ8QGJRH3/  
+**AIRR Identifier:** `ARR-2026-4DESMNGY8Z9ZTTED` (v1)  
+**AIRR Landing Page:** https://airr.science/papers/ARR-2026-4DESMNGY8Z9ZTTED/  
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden — `editor@airr.science`)
 
 ## Highlights
