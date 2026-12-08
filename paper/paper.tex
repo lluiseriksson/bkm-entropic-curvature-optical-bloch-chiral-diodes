@@ -1,0 +1,592 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\MM}{M_N(\C)}
+\newcommand{\MMz}{M_N(\C)_0}
+\newcommand{\HH}{\mathcal{H}_0}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\kcb}{\kappa_{\mathrm{cb}}}
+\newcommand{\kbkm}{\kappa_{\mathrm{BKM}}}
+\newcommand{\kglob}{\kappa_{\mathrm{ent}}^{\mathrm{glob}}}
+\newcommand{\aloc}{\alpha_{\mathrm{loc}}}
+\newcommand{\aglob}{\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}}
+\newcommand{\Rch}{R_{\mathrm{chiral}}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\artanh}{\operatorname{artanh}}
+
+\title{\vspace{-1.0cm}\textbf{Non-Tracial BKM Entropic Ricci Curvature of Non-Detailed-Balance Lindblad Semigroups: Universal Hyperbolic Commutator Law, Persistent $\frac{1}{3}\eta^2$ Optical Bloch Anisotropy Deficit, Five-Way Zero-Temperature Separation, and Exact Positive-Curvature $\tau$-Cauchy--Bochner Chiral Diodes}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish four exact structural theorems governing non-tracial entropic Ricci curvature and positive-curvature chiral rectification for finite-dimensional driven, non-detailed-balance Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) semigroups on $\MM$, resolving Open Frontiers~1 and~2 of~\cite{Eriksson2026C27}.
+
+First (\emph{Universal Non-Tracial BKM Hyperbolic Commutator Law}), for \emph{any} primitive GKSL generator $\LL^*$ on $\MM$ (unital or non-unital, with or without detailed balance) admitting a faithful non-equilibrium steady state (NESS) $\sigma > 0$, let $M_\sigma$ be the exact Bogoliubov--Kubo--Mori (BKM) metric tensor on $\HH = \Herm_0(\MM)$ defined by $\langle X,Y\rangle_{\mathrm{BKM},\sigma} = \Tr(X J_\sigma^{-1}(Y))$, where $J_\sigma(Y) = \int_0^1 \sigma^s Y \sigma^{1-s}\,ds$ is the logarithmic-mean superoperator (incorporating the exact Schur-complement correction distinguishing $(J_\sigma^{-1})|_{\HH}$ from $(J_\sigma|_{\HH})^{-1}$). Writing $A := M_\sigma^{1/2}(-\LL^*|_{\HH})M_\sigma^{-1/2} = H_A + K_A$ with $H_A = H_A^* > 0$ and $K_A = -K_A^*$, we prove that the local modified logarithmic Sobolev constant and local BKM entropic Ricci curvature (coinciding with Carlen--Maas Wasserstein--2 curvature at $\rho = \sigma$ under detailed balance) satisfy
+\[
+\aloc(\LL^*) = \lambda_{\min}(H_A), \qquad
+\kbkm(\LL^*) = \lambda_{\min}\!\left(H_A + \sinh\!\Bigl(\frac{1}{2}\ad_{\log H_A}\Bigr)(K_A)\right),
+\]
+yielding the unconditional hierarchy $\kbkm(\LL^*) \le \aloc(\LL^*) \le \operatorname{Re}\lambda_1(-\LL^*)$ with strict non-detailed-balance curvature deficit whenever $K_A$ couples a ground eigenvector of $H_A$ to a distinct eigenspace.
+
+Second (\emph{Complete Exact Driven Optical Bloch BKM Phase Diagram}), for the driven thermal Optical Bloch semigroup ($\gamma_\downarrow \sigma_-$, $\gamma_\uparrow \sigma_+$, $\gamma_\phi \sigma_z$, $\Omega \sigma_x$), we prove an exact $1 \oplus 2$ NESS-adapted reduction giving closed-form expressions for $\aloc$ and $\kbkm$ across all parameters. This uncovers three striking physical phenomena: (a) \emph{Zero-Temperature NESS Faithfulness Healing}, completely curing the operator-valued $T=0$ Rabi catastrophe ($\kcb \equiv -\infty$~\cite{Eriksson2026C27}) by keeping $\kbkm$ finite and strictly positive on a non-empty zero-temperature Rabi window $(0, \Omega_{\mathrm{BKM}}^*)$; (b) \emph{Exact $\gamma_\phi=0$ Local MLSI Constancy}, proved analytically for all $\gamma_\downarrow > 0, \gamma_\uparrow \ge 0, \Omega \in \R$ via $\aloc(\gamma_\downarrow,\gamma_\uparrow,0,\Omega) \equiv \frac{\gamma_\downarrow+\gamma_\uparrow}{2}$ (with an exact flat plateau $\kbkm \equiv \frac{1}{2}\gamma_\downarrow$ on $(0, \Omega_{\mathrm{plat}}]$ at $T=0$); and (c) \emph{Liouvillian-EP Linear Collapse vs.\ Persistent $\frac{1}{3}\eta^2$ BKM Anisotropy Deficit}: for $\gamma_1 \neq \gamma_2$, $\kbkm(\Omega) = -\frac{4\Omega_{\mathrm{EP}}}{\sqrt{\gamma_1\gamma_2}}|\Omega| + \frac{\gamma_1+\gamma_2}{2} + O(|\Omega|^{-1})$ where $\Omega_{\mathrm{EP}} = \frac{|\gamma_1-\gamma_2|}{4}$ is the Liouvillian exceptional point, whereas on the isotropic $T_1=T_2$ line ($\gamma_\phi = \frac{\gamma_\downarrow+\gamma_\uparrow}{4}$, $\eta := \frac{\gamma_\downarrow-\gamma_\uparrow}{\gamma_\downarrow+\gamma_\uparrow}$), $\aloc(\Omega) = \gamma_1 - \frac{\eta^2\gamma_1^2}{6|\Omega|} + O(\Omega^{-3}) \to \gamma_1$ while $\kbkm(\Omega)$ stays strictly positive for all $\Omega \in \R$ yet saturates at the strictly smaller persistent limit
+\[
+\lim_{|\Omega|\to\infty}\kbkm\!\left(\gamma_\downarrow,\gamma_\uparrow,\frac{\gamma_\downarrow+\gamma_\uparrow}{4},\Omega\right)
+= (\gamma_\downarrow+\gamma_\uparrow)\Bigl(1 - \frac{1}{3}\eta^2\Bigr) > 0
+\]
+($= \frac{2}{3}\gamma_\downarrow$ at $T=0$), governed by the exact $O(\Omega^{-2})$ dip-transition polynomial $45 - 48\eta^2 - 5\eta^4 = 0$ ($\eta_{\mathrm{dip}}^2 = \frac{3\sqrt{89}-24}{5}$).
+
+Third (\emph{Five-Way Zero-Temperature Curvature Separation}), on the global Bloch ball at $T=0, T_1=T_2$ we prove that the global entropic convexity rate $\kglob(\Omega) := \inf_{\rho>0}\frac{-dI/dt}{2I}$ collapses linearly to $-\infty$ as $\limsup_{|\Omega|\to\infty}\kglob(\Omega)/|\Omega| \le -\eta$, whereas the global MLSI constant converges to the exact positive limit $\frac{\gamma_\downarrow}{2\ln 2}$, establishing the strict five-way zero-temperature hierarchy
+\begin{align*}
+-\infty = \kcb &< \kglob(\Omega) \le -\Omega + O(1) < 0 \\
+&< \frac{2}{3}\gamma_\downarrow = \lim \kbkm^{\mathrm{loc}} < \frac{\gamma_\downarrow}{2\ln 2} = \lim \aglob < \gamma_\downarrow = \lim \aloc,
+\end{align*}
+certified in zero-float exact $\Q$ at $\Omega=5$ via the Pythagorean Bloch witness $\rho_* = \frac{1}{2}(I_2 - \frac{12}{25}\sigma_y + \frac{16}{25}\sigma_z)$.
+
+Fourth (\emph{Exact Positive-Curvature $\tau$-Cauchy--Bochner Chiral Diode Law}), resolving Open Frontier~2 of~\cite{Eriksson2026C27} completely for all $N \ge 2$, we prove that the rescaled Cauchy--Bochner kernel $A_{pq}(\tau) = (1 + i\tau(\mu_q-\mu_p))^{-1} > 0$ attains the full universal Bohr--Bochner ceiling $\Rch(\LL_0(\tau), H) = N(N-1)$ \emph{identically for every $\tau > 0$} while converging to the $SU(N)$ depolarizing generator ($\kcb(\LL_0(\tau)) \to c_{\mathrm{norm}}(\frac{1}{2}+\frac{1}{N^2}) > 0$) as $\tau \to \infty$, proving $R_+^*(N) = N(N-1)$ with zero curvature penalty and providing an explicit all-rational $\Q(i)$ $24\times 24$ anharmonic qutrit diode at $\tau=1$ with exact $R=6$, $\kappa_0 > \frac{19}{10}$, and sign flip $\kcb(+2H) > +1 > 0 > \kcb(-2H)$. All scalar/polynomial identities are proved in 32 standalone zero-Mathlib Lean~4.36.0 theorems and all full-matrix/interval witnesses in 6 AST-audited zero-float $\Q(i)$ suites.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Bogoliubov--Kubo--Mori metric, non-tracial entropic Ricci curvature, Carlen--Maas curvature, modified logarithmic Sobolev inequality, driven Optical Bloch equations, Liouvillian exceptional point, Cauchy--Bochner kernel, chiral curvature diode, Lean~4 formal verification.\\
+\textbf{MSC 2020:} 81S22, 46L57, 47D07, 94A17, 15A42.
+
+% =========================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+% =========================================================================
+
+Quantifying exponential convergence of finite-dimensional open quantum systems governed by Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) semigroups $P_t^* = e^{t\LL^*}$ on the state space $\mathcal{S}_+(\MM) = \{\rho \in \MM : \rho > 0, \Tr\rho = 1\}$ rests on two complementary geometric notions of Ricci curvature~\cite{BakryEmery1985,CarlenMaas2017,DattaRouze2020,BrannanGaoJunge2022,Li2024}:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \emph{Operator-valued completely bounded Bakry--\'Emery curvature $\kcb(\LL)$:} defined via the $dN\times dN$ matrix inequality $G_2(\LL) \ge \kcb G_1$ on $\MMz \otimes \C^N$ ($d = N^2 - 1$), which implies unconditional gradient decay $\Gamma(P_t^{(k)} X) \le e^{-2\kcb t} P_t^{(k)}(\Gamma(X))$ even without detailed balance~\cite{Eriksson2026C26,Eriksson2026C27}.
+\item \emph{Non-tracial entropic / Carlen--Maas Ricci curvature:} defined via exponential decay of the relative entropy $D(\rho_t \| \sigma) = \Tr[\rho_t(\log\rho_t - \log\sigma)]$ and its entropy production (non-tracial Fisher information) $I(\rho) := -\frac{d}{dt}\big|_{t=0} D(e^{t\LL^*}\rho \| \sigma)$ along trajectories converging to a faithful stationary state $\sigma > 0$, yielding the modified logarithmic Sobolev inequality (MLSI) $I(\rho) \ge 2\alpha D(\rho\|\sigma)$ and entropic convexity $-\frac{d}{dt} I(\rho_t) \ge 2\kappa I(\rho_t)$~\cite{CarlenMaas2017,DattaRouze2020,GaoRouze2022}.
+\end{enumerate}
+
+In our preceding study~\cite{Eriksson2026C27}, we established the universal $N$-fold commutator factorization for driven GKSL generators, the Dual Bohr--Bochner chiral rectification law $\Rch(\LL_0, H) \le \min(2b(H), m(\widehat{G}_1)-1) \le N(N-1)$, an exact three-tier $T \to 0^+$ critical-exponent catastrophe for the operator-valued curvature $\kcb(\LL_{\mathrm{OB}})$ of driven Optical Bloch equations (with $\kcb \equiv -\infty$ at $T=0$ for every nonzero Rabi drive $\Omega \neq 0$), and universal Goldilocks over-dephasing windows on $K_N(\gamma)$. Two central open problems emerged immediately as Open Frontiers~1 and~2 of~\cite{Eriksson2026C27}:
+\begin{enumerate}[label=(Q\arabic*),leftmargin=2.2em]
+\item \textbf{Non-Tracial Driven Entropic Curvature (Open Frontier~1 of~\cite{Eriksson2026C27}):} How does non-tracial BKM / Carlen--Maas entropic Ricci curvature behave for driven, non-detailed-balance Lindblad semigroups with a faithful non-equilibrium steady state (NESS) $\sigma_\infty(\Omega) > 0$? In particular, since a nonzero Rabi drive pumps excited-state population and renders $\sigma_\infty(\Omega)$ strictly full-rank even at $T = 0$, does non-tracial BKM curvature cure the $T = 0$ operator-valued Rabi catastrophe $\kcb \equiv -\infty$, and how do local NESS curvature $\kbkm^{\mathrm{loc}}$, global Bloch-ball entropic convexity $\kglob$, and global MLSI $\aglob$ separate?
+\item \textbf{Positive-Curvature Chiral Curvature Diode Ceiling $R_+^*(N)$ (Open Frontier~2 of~\cite{Eriksson2026C27}):} Does imposing strictly positive undriven completely bounded curvature $\kcb(\LL_0) > 0$ force a strict ceiling $R_+^*(N) < N(N-1)$ on the chiral rectification ratio (where~\cite{Eriksson2026C27} certified $R > \frac{5}{2}$, numerically $2.674$, on a depolarizing-boosted qutrit), or can the full Bohr--Bochner ceiling $N(N-1)$ be attained \emph{exactly} at positive undriven curvature?
+\end{enumerate}
+
+We solve both questions completely and in closed form. Remarkably, the non-tracial local BKM curvature operator of \emph{any} primitive NESS Lindblad semigroup on $\MM$ obeys the exact same hyperbolic commutator algebra $\sinh(\frac{1}{2}\ad_{\log H_A})(K_A)$ uncovered in~\cite{Eriksson2026C27}, revealing a new quantum-information-geometric phenomenon on the driven Optical Bloch equations: even at the isotropic $T_1 = T_2$ point where the Liouvillian exceptional point collapses to zero and $\aloc(\Omega) \to \gamma_1$, the $O(\Omega^{-2})$ anisotropy of the BKM logarithmic mean resonates with the $O(\Omega)$ Rabi rotation to produce a \emph{persistent $\frac{1}{3}\eta^2$ BKM curvature deficit} $\lim_{|\Omega|\to\infty}\kbkm = (\gamma_\downarrow+\gamma_\uparrow)(1-\frac{1}{3}\eta^2)$, while on the global Bloch ball the five curvature and entropy-decay invariants split into a strict five-way zero-temperature hierarchy. Simultaneously, rescaling the Cauchy--Bochner kernel by a coherence-time parameter $\tau > 0$ yields $R_+^*(N) = N(N-1)$ \emph{exactly} with zero curvature penalty for every $N \ge 2$.
+
+% =========================================================================
+\section{Universal Non-Tracial BKM Entropic Curvature and Hyperbolic Commutator Law}
+\label{sec:universal-bkm}
+% =========================================================================
+
+Let $\LL^*$ be a primitive Schr\"odinger-picture GKSL generator on $\MM$ ($N \ge 2$):
+\begin{equation}
+\label{eq:gksl-schrodinger}
+\LL^*(\rho) \;=\; -i[H, \rho] + \sum_{\alpha=1}^M g_\alpha \Bigl(L_\alpha \rho L_\alpha^* - \frac{1}{2}\{L_\alpha^* L_\alpha, \rho\}\Bigr),
+\end{equation}
+admitting a unique faithful stationary state (NESS) $\sigma \in \mathcal{S}_+(\MM)$ ($\sigma > 0$, $\LL^*(\sigma) = 0$). Neither unitality ($\LL^*(I_N) = 0$) nor quantum detailed balance (GNS or KMS symmetry) is assumed. Let $\HH := \{X \in \MM : X = X^*,\; \Tr(X) = 0\}$ denote the $(N^2-1)$-dimensional real Euclidean space of traceless Hermitian matrices with Hilbert--Schmidt inner product $\langle X, Y\rangle_{\mathrm{HS}} = \Tr(X Y)$. Note that trace preservation ($\Tr\LL^*(X) = 0$) implies $\LL^*(\HH) \subset \HH$.
+
+\begin{definition}[BKM Logarithmic-Mean Metric and Entropic Curvature]
+For any faithful state $\sigma > 0$, define the Bogoliubov--Kubo--Mori (BKM) logarithmic-mean superoperator $J_\sigma : \MM \to \MM$ and its inverse $J_\sigma^{-1}$ by
+\begin{equation}
+\label{eq:bkm-op}
+J_\sigma(Y) := \int_0^1 \sigma^s Y \sigma^{1-s}\,ds, \qquad
+J_\sigma^{-1}(X) := \int_0^\infty (\sigma + t I_N)^{-1} X (\sigma + t I_N)^{-1}\,dt.
+\end{equation}
+In an eigenbasis $\{|k\rangle\}_{k=1}^N$ of $\sigma = \sum_k p_k |k\rangle\langle k|$ ($p_k > 0$), $J_\sigma$ acts entrywise as multiplication by the logarithmic mean $\Lambda(p_j, p_k) = \frac{p_j - p_k}{\ln p_j - \ln p_k}$ ($\Lambda(p,p) = p$), and $J_\sigma^{-1}$ multiplies by $\Lambda(p_j, p_k)^{-1}$. Define the real symmetric positive-definite \emph{BKM metric tensor} $M_\sigma : \HH \to \HH$ by
+\begin{equation}
+\label{eq:bkm-metric}
+\langle X, M_\sigma Y\rangle_{\mathrm{HS}} \;:=\; \Tr\bigl(X\, J_\sigma^{-1}(Y)\bigr) \qquad (X, Y \in \HH).
+\end{equation}
+For $\rho \in \mathcal{S}_+(\MM)$, the relative entropy $D(\rho\|\sigma) = \Tr[\rho(\log\rho - \log\sigma)]$ has entropy production $I(\rho) := -\frac{d}{dt}\big|_{t=0} D(e^{t\LL^*}\rho \| \sigma) = -\Tr[\LL^*(\rho)(\log\rho - \log\sigma)] \ge 0$. We define the \emph{local MLSI constant} $\aloc(\LL^*)$, \emph{local BKM entropic Ricci curvature} $\kbkm(\LL^*)$, \emph{global MLSI constant} $\aglob(\LL^*)$, and \emph{global entropic convexity rate} $\kglob(\LL^*)$ by
+\begin{align}
+\aloc(\LL^*) &:= \inf_{X \in \HH\setminus\{0\}} \lim_{\varepsilon\to 0^+} \frac{I(\sigma+\varepsilon X)}{2 D(\sigma+\varepsilon X\|\sigma)}, &
+\aglob(\LL^*) &:= \inf_{\rho \in \mathcal{S}_+(\MM)\setminus\{\sigma\}} \frac{I(\rho)}{2 D(\rho\|\sigma)}, \label{eq:def-loc} \\
+\kbkm(\LL^*) &:= \inf_{X \in \HH\setminus\{0\}} \lim_{\varepsilon\to 0^+} \frac{-\frac{d}{dt}\big|_{t=0} I(e^{t\LL^*}(\sigma+\varepsilon X))}{2 I(\sigma+\varepsilon X)}, &
+\kglob(\LL^*) &:= \inf_{\rho \in \mathcal{S}_+(\MM)\setminus\{\sigma\}} \frac{-\frac{d}{dt}\big|_{t=0} I(e^{t\LL^*}\rho)}{2 I(\rho)}. \label{eq:def-glob}
+\end{align}
+\end{definition}
+
+\begin{remark}[Crucial Schur-Complement Distinction Between $(J_\sigma^{-1})|_{\HH}$ and $(J_\sigma|_{\HH})^{-1}$]
+\label{rem:schur-bkm}
+For any non-tracial state $\sigma \neq \frac{1}{N} I_N$ and $X \in \HH$, $\Tr(J_\sigma(X)) = \Tr(\sigma X)$ need not vanish, so $J_\sigma(\HH) \not\subset \HH$. Consequently, the true BKM metric $M_\sigma = P_{\HH} J_\sigma^{-1} P_{\HH}$ on $\HH$ differs strictly from $(P_{\HH} J_\sigma P_{\HH})^{-1}$ by a rank-1 Schur complement! Specifically, on a qubit $\sigma = \frac{1}{2}(I_2 + r\hat{n}\cdot\vec{\sigma})$ ($r \in (0,1)$), $J_\sigma(\hat{n}\cdot\vec{\sigma}) = \frac{1}{2}(\hat{n}\cdot\vec{\sigma} + r I_2)$ has projected diagonal entry $\frac{1}{2}$, whereas $J_\sigma^{-1}(\hat{n}\cdot\vec{\sigma}) = \frac{2}{1-r^2}(\hat{n}\cdot\vec{\sigma} - r I_2)$ yields the exact BKM eigenvalue $M_\parallel = \frac{2}{1-r^2}$ along $\hat{n}$, differing from $(J_\sigma|_{\HH})^{-1}_{\parallel} = 2$ by $\frac{2r^2}{1-r^2}$ (certified in Lean~\texttt{thm04} and exact $\Q$ Suite~1 at $r=\frac{3}{5}$: $\frac{25}{8} - 2 = \frac{9}{8}$).
+\end{remark}
+
+\begin{theorem}[Universal Non-Tracial BKM Hyperbolic Commutator Law and Hierarchy]
+\label{thm:universal-bkm}
+Let $\LL^*$ be a primitive GKSL generator on $\MM$ ($N \ge 2$) with faithful NESS $\sigma > 0$, and define the BKM-normalized generator on $\HH$ and its symmetric/skew-symmetric Cartan splitting by
+\begin{equation}
+\label{eq:bkm-A-split}
+A \;:=\; M_\sigma^{1/2} (-\LL^*|_{\HH}) M_\sigma^{-1/2} \;=\; H_A + K_A, \qquad
+H_A := \frac{1}{2}(A + A^T), \qquad K_A := \frac{1}{2}(A - A^T).
+\end{equation}
+Suppose $H_A > 0$ (which holds whenever $I(\sigma+\varepsilon X) > 0$ to second order for all $X \in \HH\setminus\{0\}$). Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \textbf{Exact Hyperbolic Commutator Formula:} For every $X \in \HH$, setting $u := M_\sigma^{1/2} X$,
+\begin{align}
+D(\sigma + \varepsilon X \| \sigma) &= \frac{\varepsilon^2}{2}\|u\|^2 + O(\varepsilon^3), \qquad
+I(\sigma + \varepsilon X) = \varepsilon^2 \langle u, H_A u\rangle + O(\varepsilon^3), \label{eq:bkm-DI-quad} \\
+-\frac{d}{dt}\Big|_{t=0} I\bigl(e^{t\LL^*}(\sigma + \varepsilon X)\bigr) &= \varepsilon^2 \langle u, \bigl(2 H_A^2 + [H_A, K_A]\bigr) u\rangle + O(\varepsilon^3). \label{eq:bkm-dI-quad}
+\end{align}
+Consequently, $\aloc(\LL^*) = \lambda_{\min}(H_A)$ and $\kbkm(\LL^*) = \lambda_{\min}(\operatorname{Curv}_{\mathrm{BKM}})$, where
+\begin{equation}
+\label{eq:bkm-curv-op}
+\operatorname{Curv}_{\mathrm{BKM}} \;:=\; H_A^{-1/2}\Bigl(H_A^2 + \frac{1}{2}[H_A, K_A]\Bigr) H_A^{-1/2} \;=\; H_A + \sinh\!\Bigl(\frac{1}{2}\ad_{\log H_A}\Bigr)(K_A).
+\end{equation}
+\item \textbf{Unconditional Hierarchy and Non-Detailed-Balance Deficit:} For every such $\LL^*$,
+\begin{equation}
+\label{eq:bkm-hierarchy}
+\kbkm(\LL^*) \;\le\; \aloc(\LL^*) \;\le\; \operatorname{Re}\lambda_1(-\LL^*),
+\end{equation}
+with $\Tr(\operatorname{Curv}_{\mathrm{BKM}}) = \Tr(H_A) = \Tr(-\LL^*|_{\HH})$. Moreover, $\kbkm(\LL^*) = \aloc(\LL^*)$ if and only if $K_A v \in \ker(H_A - \aloc I)$ for some unit ground eigenvector $v$ of $H_A$; in particular, whenever $K_A$ couples the ground eigenspace of $H_A$ to a distinct eigenspace, $\kbkm(\LL^*) < \aloc(\LL^*)$ strictly. Under KMS detailed balance ($K_A = 0$), $\operatorname{Curv}_{\mathrm{BKM}} = H_A$ and $\kbkm = \aloc = \lambda_1(-\LL^*)$, coinciding with the Carlen--Maas Wasserstein--2 Ricci curvature at $\rho = \sigma$~\cite{CarlenMaas2017}.
+\item \textbf{Exact $2\times 2$ Block Formula:} On any $2\times 2$ invariant block with $H_A$-eigenvalues $0 < h_- \le h_+$ and $K_A = \begin{psmallmatrix}0 & -\omega\\ \omega & 0\end{psmallmatrix}$, the eigenvalues of $\operatorname{Curv}_{\mathrm{BKM}}$ are exactly
+\begin{equation}
+\label{eq:bkm-2x2}
+\lambda_\pm(\operatorname{Curv}_{\mathrm{BKM}}) \;=\; \frac{h_+ + h_-}{2} \;\pm\; \frac{h_+ - h_-}{2}\sqrt{1 + \frac{\omega^2}{h_+ h_-}},
+\end{equation}
+so $\kbkm > 0$ on the block if and only if $\omega^2 < \frac{4 h_+^2 h_-^2}{(h_+ - h_-)^2}$ (Lean~\texttt{thm01}--\texttt{thm02}).
+\item \textbf{NESS-Preserving vs.\ NESS-Shifting Coherent Drives:} If $\LL_H^* = \LL_0^* - i[H, \cdot]$ preserves the stationary state ($[H, \sigma] = 0$), then $M_\sigma$ commutes with $\ad_H$, $H_A$ is independent of $H$, $K_A(H) = K_A(0) + i\ad_H|_{\HH}$, and the coherent BKM curvature operator $S_{\mathrm{BKM}} = \sinh(\frac{1}{2}\ad_{\log H_A})(i\ad_H)$ obeys the Dual Bohr--Bochner chiral rectification ceiling $\Rch^{\mathrm{BKM}} \le \min(2b(H), m(H_A)-1) \le N(N-1)$ of~\cite{Eriksson2026C27}. Conversely, when $[H, \sigma] \neq 0$, the $H$-dependent NESS shift $\sigma_\infty(H)$ modifies $M_{\sigma_\infty(H)}$ and $H_A(H)$ directly, breaking $H$-concavity and enabling both $T=0$ faithfulness healing and chiral polarity inversion.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $\rho_\varepsilon = \sigma + \varepsilon X$ ($X \in \HH$), the Fr\'echet derivative of the matrix logarithm is $D\log(\sigma)[X] = J_\sigma^{-1}(X)$, so $\log\rho_\varepsilon - \log\sigma = \varepsilon J_\sigma^{-1}(X) + O(\varepsilon^2)$. Since $\Tr(X) = 0$ and $\LL^*(\sigma) = 0$, Taylor expansion gives $D(\rho_\varepsilon\|\sigma) = \frac{\varepsilon^2}{2}\Tr(X J_\sigma^{-1}(X)) + O(\varepsilon^3) = \frac{\varepsilon^2}{2}\|u\|^2 + O(\varepsilon^3)$ and
+\begin{align*}
+I(\rho_\varepsilon) &= -\Tr\bigl(\varepsilon\LL^*(X)\cdot \varepsilon J_\sigma^{-1}(X)\bigr) + O(\varepsilon^3) \\
+&= \varepsilon^2 \langle M_\sigma^{1/2} X,\, M_\sigma^{1/2}(-\LL^*)(M_\sigma^{-1/2} M_\sigma^{1/2} X)\rangle_{\mathrm{HS}} + O(\varepsilon^3)
+= \varepsilon^2 \langle u, H_A u\rangle + O(\varepsilon^3).
+\end{align*}
+Along the semigroup trajectory $X_t = e^{t\LL^*} X$ ($\dot{u}_t = -A u_t$), differentiating $\langle u_t, H_A u_t\rangle$ at $t=0$ yields
+\begin{align*}
+-\frac{d}{dt}\Big|_{t=0} \langle u_t, H_A u_t\rangle
+&= \langle u, (A^T H_A + H_A A) u\rangle \\
+&= \langle u, \bigl((H_A - K_A)H_A + H_A(H_A + K_A)\bigr) u\rangle
+= \langle u, (2 H_A^2 + [H_A, K_A]) u\rangle,
+\end{align*}
+proving~\eqref{eq:bkm-dI-quad}. Changing variables $w = H_A^{1/2} u$ gives $\frac{-\frac{d}{dt} I}{2 I} \to \frac{\langle w, \operatorname{Curv}_{\mathrm{BKM}} w\rangle}{\|w\|^2}$. In an orthonormal eigenbasis of $H_A = \mathrm{diag}(h_1,\dots,h_d)$, the $(a,b)$ entry of $\frac{1}{2} H_A^{-1/2}[H_A, K_A] H_A^{-1/2}$ is
+\[
+\frac{h_a - h_b}{2\sqrt{h_a h_b}}(K_A)_{ab} = \frac{1}{2}\bigl(e^{\frac{1}{2}(\log h_a - \log h_b)} - e^{-\frac{1}{2}(\log h_a - \log h_b)}\bigr)(K_A)_{ab} = \sinh\!\Bigl(\frac{1}{2}\ad_{\log H_A}\Bigr)(K_A)_{ab},
+\]
+establishing~\eqref{eq:bkm-curv-op} (explicitly certified in exact $\Q(i)$ in Suite~1 of \texttt{verify\_zero\_float.py}; note the $+$ sign for $+[H_A, K_A]$ compared to the $-\sinh$ sign for $[D_H, \widehat{G}_1] = -[\widehat{G}_1, D_H]$ in~\cite{Eriksson2026C27}).
+
+(ii) Let $v$ be any unit ground eigenvector of $H_A$ ($H_A v = \aloc v$). Because $K_A$ is real skew-symmetric, $\langle v, [H_A, K_A] v\rangle = \aloc\langle v, K_A v\rangle - \aloc\langle v, K_A v\rangle = 0$, so $\langle v, \operatorname{Curv}_{\mathrm{BKM}} v\rangle = \aloc$, giving $\kbkm \le \aloc$. Equality holds iff $(\operatorname{Curv}_{\mathrm{BKM}} - \aloc I)v = 0$ for some unit $v \in \ker(H_A - \aloc I)$; since the component of $\operatorname{Curv}_{\mathrm{BKM}} v$ orthogonal to $\ker(H_A - \aloc I)$ equals $\frac{1}{2}\sum_{h_a > \aloc} \frac{h_a - \aloc}{\sqrt{h_a \aloc}} (K_A v)_a$, this vanishes iff $K_A v \in \ker(H_A - \aloc I)$. Next, for any eigenoperator $z \in \HH \otimes \C$ of $A$ ($A z = \lambda z$, $\|z\|=1$), $\operatorname{Re}\lambda = \langle z, H_A z\rangle \ge \lambda_{\min}(H_A) = \aloc$, proving $\aloc \le \operatorname{Re}\lambda_1(-\LL^*)$. Finally, since $A$ is similar to $-\LL^*|_{\HH}$ and $\sinh(\frac{1}{2}\ad_{\log H_A})(K_A)$ has zero diagonal in the $H_A$-eigenbasis, $\Tr(\operatorname{Curv}_{\mathrm{BKM}}) = \Tr(H_A) = \Tr(-\LL^*|_{\HH})$.
+
+(iii) In the $H_A$-eigenbasis of a $2\times 2$ block, $\operatorname{Curv}_{\mathrm{BKM}} = \begin{psmallmatrix} h_- & \frac{h_+-h_-}{2\sqrt{h_+ h_-}}\omega \\ \frac{h_+-h_-}{2\sqrt{h_+ h_-}}\omega & h_+ \end{psmallmatrix}$, whose characteristic quadratic has trace $h_+ + h_-$ and discriminant $(h_+ - h_-)^2(1 + \frac{\omega^2}{h_+ h_-})$ (Lean~\texttt{thm01}), yielding~\eqref{eq:bkm-2x2}.
+
+(iv) When $[H, \sigma] = 0$, $U_t = e^{-itH}$ commutes with $\sigma$ and hence with $J_\sigma^{-1}$, so $M_\sigma^{1/2}(-i\ad_H)M_\sigma^{-1/2} = -i\ad_H$ is skew-symmetric and adds purely to $K_A$ without changing $H_A$, reducing the coherent term to the exact hyperbolic commutator algebra of Theorem~3.1 of~\cite{Eriksson2026C27}.
+\end{proof}
+
+% =========================================================================
+\section{Complete Exact Driven Optical Bloch BKM Phase Diagram}
+\label{sec:optical-bloch-bkm}
+% =========================================================================
+
+We now apply Theorem~\ref{thm:universal-bkm} to the canonical non-unital physical model of a driven open qubit---the 5-parameter Optical Bloch generator in the Schr\"odinger picture:
+\begin{equation}
+\label{eq:ob-schrodinger}
+\LL_{\mathrm{OB}}^*(\rho) \;=\; -i[\Omega\sigma_x + \Delta\sigma_z, \rho] + \gamma_\downarrow\DD_{\sigma_-}^*(\rho) + \gamma_\uparrow\DD_{\sigma_+}^*(\rho) + \gamma_\phi\DD_{\sigma_z}^*(\rho),
+\end{equation}
+with $\sigma_- = |0\rangle\langle 1|$, $\sigma_+ = |1\rangle\langle 0|$, $\gamma_\downarrow > 0$, $\gamma_\uparrow \ge 0$, $\gamma_\phi \ge 0$, and $\Omega, \Delta \in \R$. Set the longitudinal and transverse relaxation rates and thermal bias parameter
+\begin{equation}
+\label{eq:ob-rates}
+\gamma_1 := \gamma_\downarrow + \gamma_\uparrow > 0, \qquad
+\gamma_2 := \frac{\gamma_\downarrow + \gamma_\uparrow}{2} + 2\gamma_\phi \ge \frac{\gamma_1}{2}, \qquad
+\eta := \frac{\gamma_\downarrow - \gamma_\uparrow}{\gamma_\downarrow + \gamma_\uparrow} \in [0, 1],
+\end{equation}
+assuming without loss of generality $\gamma_\downarrow \ge \gamma_\uparrow$ ($\eta = 1$ corresponds to zero temperature $T = 0$, i.e.\ $\gamma_\uparrow = 0$, while $\eta = 0$ is the tracial infinite-temperature limit). For resonant drive ($\Delta = 0$), the $2\times 2$ $(y, z)$ block of $-\LL_{\mathrm{OB}}^*$ has eigenvalues $\frac{\gamma_1+\gamma_2}{2} \pm \sqrt{\frac{(\gamma_1-\gamma_2)^2}{4} - 4\Omega^2}$, defining the \emph{Liouvillian exceptional point (LEP)}
+\begin{equation}
+\label{eq:ob-lep}
+\Omega_{\mathrm{EP}} \;:=\; \frac{|\gamma_1 - \gamma_2|}{4} \;=\; \frac{\bigl|\gamma_\downarrow + \gamma_\uparrow - 4\gamma_\phi\bigr|}{8}.
+\end{equation}
+
+\begin{theorem}[Exact Driven Optical Bloch BKM Curvature, $\gamma_\phi=0$ Constancy, and Persistent $\frac{1}{3}\eta^2$ Deficit]
+\label{thm:ob-bkm}
+Consider the resonant ($\Delta = 0$) driven Optical Bloch generator~\eqref{eq:ob-schrodinger} with $\gamma_\downarrow > 0$, $\gamma_\uparrow \ge 0$, $\gamma_\phi \ge 0$, and $\Omega \neq 0$ (or $\Omega = 0$ with $\gamma_\uparrow > 0$).
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \textbf{Exact $1 \oplus 2$ NESS-Adapted Reduction:} The unique NESS $\sigma_\infty(\Omega) = \frac{1}{2}(I_2 + r_y \sigma_y + r_z \sigma_z)$ is strictly faithful ($r < 1$) whenever $\gamma_\uparrow > 0$ \emph{or} $\Omega \neq 0$, with exact Bloch coordinates and purity
+\begin{equation}
+\label{eq:ob-ness}
+r_y = -\frac{2\Omega\,\eta\gamma_1}{\gamma_1\gamma_2 + 4\Omega^2}, \qquad
+r_z = \frac{\eta\gamma_1\gamma_2}{\gamma_1\gamma_2 + 4\Omega^2}, \qquad
+r = \frac{\eta\gamma_1\sqrt{\gamma_2^2 + 4\Omega^2}}{\gamma_1\gamma_2 + 4\Omega^2} < 1.
+\end{equation}
+In the orthonormal eigenbasis $\{\hat{x}, \hat{n}, \hat{t}\}$ of $\sigma_\infty$ where $\hat{n} = (-2\Omega, \gamma_2)/s$ and $\hat{t} = (\gamma_2, 2\Omega)/s$ ($s := \sqrt{\gamma_2^2 + 4\Omega^2}$), the BKM metric is diagonal $M_{\sigma_\infty} = \mathrm{diag}(M_\perp, M_\parallel, M_\perp)$ with $M_\parallel = \frac{2}{1-r^2}$, $M_\perp = \frac{2\artanh(r)}{r}$, and anisotropy ratio
+\begin{equation}
+\label{eq:rho-m}
+\rho_m(r) \;:=\; \sqrt{\frac{M_\parallel}{M_\perp}} \;=\; \sqrt{\frac{r}{(1-r^2)\artanh(r)}} \;\ge\; 1.
+\end{equation}
+The operator $A = M_{\sigma_\infty}^{1/2}(-\LL_{\mathrm{OB}}^*)M_{\sigma_\infty}^{-1/2}$ decouples exactly as $(\gamma_2) \oplus A_{yz}$, where $A_{yz} = \begin{psmallmatrix} L_{nn} & \rho_m L_{nt} \\ \rho_m^{-1} L_{tn} & L_{tt} \end{psmallmatrix}$ with
+\begin{equation}
+\label{eq:ob-Lrot}
+\begin{aligned}
+L_{nn} &= \frac{\gamma_2(\gamma_1\gamma_2 + 4\Omega^2)}{s^2}, &
+L_{tt} &= \frac{4\Omega^2\gamma_1 + \gamma_2^3}{s^2}, \\
+L_{nt} &= \frac{2\Omega(\gamma_1\gamma_2 - 2\gamma_2^2 - 4\Omega^2)}{s^2}, &
+L_{tn} &= \frac{2\Omega(\gamma_1\gamma_2 + 4\Omega^2)}{s^2},
+\end{aligned}
+\end{equation}
+giving exact closed-form expressions $\aloc = \min(\gamma_2, h_-)$ and $\kbkm = \min(\gamma_2, \lambda_-(\operatorname{Curv}_{yz}))$ via~\eqref{eq:bkm-2x2} with $h_+ + h_- = \gamma_1 + \gamma_2$, $H_{nt} = \frac{1}{2}(\rho_m L_{nt} + \rho_m^{-1} L_{tn})$, and $\omega = \frac{1}{2}(\rho_m L_{nt} - \rho_m^{-1} L_{tn})$.
+
+\item \textbf{Zero-Temperature NESS Faithfulness Healing and Exact $\gamma_\phi = 0$ Local MLSI Constancy:} At $T = 0$ ($\gamma_\uparrow = 0$), for every $\Omega \neq 0$, both $\aloc$ and $\kbkm$ remain finite (completely curing the $\kcb \equiv -\infty$ Rabi catastrophe of~\cite{Eriksson2026C27}) and strictly positive on a non-empty window $(0, \Omega_{\mathrm{BKM}}^*(\gamma_\downarrow, \gamma_\phi))$. Moreover, for pure thermal amplitude damping ($\gamma_\phi = 0$, so $\gamma_2 = \frac{1}{2}\gamma_1$), the local MLSI constant is \emph{identically independent of the Rabi drive}:
+\begin{equation}
+\label{eq:gp0-constancy}
+\aloc\bigl(\gamma_\downarrow, \gamma_\uparrow, 0, \Omega\bigr) \;\equiv\; \frac{\gamma_\downarrow + \gamma_\uparrow}{2} \qquad (\forall \gamma_\downarrow > 0,\;\forall \gamma_\uparrow \ge 0,\;\forall \Omega \in \R,\text{ with }\Omega\neq 0\text{ if }\gamma_\uparrow=0).
+\end{equation}
+At $T = 0, \gamma_\phi = 0$, $\kbkm(\gamma_\downarrow, 0, 0, \Omega) \equiv \frac{1}{2}\gamma_\downarrow$ on an exact flat plateau $(0, \Omega_{\mathrm{plat}}]$ ($\Omega_{\mathrm{plat}} \approx 0.4625\gamma_\downarrow$) before a first-order level crossing and zero crossing at $\Omega_{\mathrm{BKM}}^* \approx 1.1149\gamma_\downarrow$.
+
+\item \textbf{Liouvillian-EP Linear Collapse vs.\ Persistent $\frac{1}{3}\eta^2$ BKM Anisotropy Deficit at $T_1 = T_2$:}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item Whenever $\gamma_1 \neq \gamma_2$ ($\gamma_\phi \neq \frac{\gamma_\downarrow+\gamma_\uparrow}{4}$, so $\Omega_{\mathrm{EP}} > 0$), $\kbkm$ collapses linearly at large Rabi drive with exact slope proportional to the Liouvillian exceptional point:
+\begin{equation}
+\label{eq:ob-large-Om-generic}
+\begin{aligned}
+\kbkm(\gamma_\downarrow,\gamma_\uparrow,\gamma_\phi,\Omega)
+&= -\frac{|\gamma_1 - \gamma_2|}{\sqrt{\gamma_1\gamma_2}}\,|\Omega| + \frac{\gamma_1+\gamma_2}{2} + O(|\Omega|^{-1}) \\
+&= -\frac{4\Omega_{\mathrm{EP}}}{\sqrt{\gamma_1\gamma_2}}\,|\Omega| + \frac{\gamma_1+\gamma_2}{2} + O(|\Omega|^{-1}).
+\end{aligned}
+\end{equation}
+\item On the isotropic $T_1 = T_2$ line ($\gamma_\phi = \frac{\gamma_\downarrow+\gamma_\uparrow}{4}$, where $\gamma_2 = \gamma_1$ and $\Omega_{\mathrm{EP}} = 0$), $\kbkm(\Omega)$ remains \emph{strictly positive for every $\Omega \in \R$} (even at $T = 0$!). As $|\Omega| \to \infty$, $\aloc(\Omega)$ returns to $\gamma_1$ at rate $O(|\Omega|^{-1})$, whereas $\kbkm(\Omega)$ suffers a \emph{persistent $O(1)$ BKM logarithmic-mean anisotropy deficit} $\frac{1}{3}\eta^2\gamma_1$:
+\begin{align}
+\aloc\!\left(\gamma_\downarrow,\gamma_\uparrow,\frac{\gamma_\downarrow+\gamma_\uparrow}{4},\Omega\right) &= \gamma_1 - \frac{\eta^2\gamma_1^2}{6|\Omega|} + O(|\Omega|^{-3}), \label{eq:T1T2-alpha-asymp} \\
+\kbkm\!\left(\gamma_\downarrow,\gamma_\uparrow,\frac{\gamma_\downarrow+\gamma_\uparrow}{4},\Omega\right) &= \gamma_1\left(1 - \frac{1}{3}\eta^2 + \frac{\eta^2(45 - 48\eta^2 - 5\eta^4)}{1080}\,\frac{\gamma_1^2}{\Omega^2} + O(\Omega^{-4})\right). \label{eq:T1T2-kappa-asymp}
+\end{align}
+In particular, the persistent limit equals $\frac{2(\gamma_\downarrow+\gamma_\uparrow)^2 + 4\gamma_\downarrow\gamma_\uparrow}{3(\gamma_\downarrow+\gamma_\uparrow)} > 0$ ($\frac{2}{3}\gamma_\downarrow$ at $T=0$), and is approached strictly \emph{from below} (producing a finite-Rabi minimum below the limit) for $\eta > \eta_{\mathrm{dip}}$ and strictly \emph{from above} for $\eta < \eta_{\mathrm{dip}}$, where $\eta_{\mathrm{dip}}^2 = \frac{3\sqrt{89}-24}{5} \approx 0.8604$ is the unique positive root of $45 - 48\eta^2 - 5\eta^4 = 0$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) In the Hilbert--Schmidt orthonormal basis $\{\sigma_x/\sqrt{2}, \sigma_y/\sqrt{2}, \sigma_z/\sqrt{2}\}$, the Schr\"odinger generator~\eqref{eq:ob-schrodinger} at $\Delta=0$ satisfies $\LL_{\mathrm{OB}}^*(I_2/2) = \frac{\gamma_\downarrow-\gamma_\uparrow}{2}\sigma_z$, $\LL_{\mathrm{OB}}^*(\sigma_x) = -\gamma_2\sigma_x$, $\LL_{\mathrm{OB}}^*(\sigma_y) = -\gamma_2\sigma_y + 2\Omega\sigma_z$, and $\LL_{\mathrm{OB}}^*(\sigma_z) = -2\Omega\sigma_y - \gamma_1\sigma_z$. Solving $\LL_{\mathrm{OB}}^*(\sigma_\infty) = 0$ immediately yields~\eqref{eq:ob-ness}, and since $\gamma_2 \ge \frac{1}{2}\gamma_1$,
+\[
+(\gamma_1\gamma_2 + 4\Omega^2)^2 - \gamma_1^2(\gamma_2^2 + 4\Omega^2) = 4\Omega^2\bigl(4\Omega^2 + \gamma_1(2\gamma_2 - \gamma_1)\bigr) > 0 \qquad (\forall \Omega \neq 0),
+\]
+proving $r < 1$ (strict faithfulness of $\sigma_\infty$) for every $\Omega \neq 0$ even when $\eta = 1$ ($T = 0$). In the eigenbasis of $\sigma_\infty = \frac{1+r}{2}|+\rangle\langle +| + \frac{1-r}{2}|-\rangle\langle -|$, $J_{\sigma_\infty}^{-1}$ acts on $\hat{n}\cdot\vec{\sigma} = |+\rangle\langle +| - |-\rangle\langle -|$ as $\frac{2}{1-r^2}(\hat{n}\cdot\vec{\sigma} - r I_2)$ (Remark~\ref{rem:schur-bkm}) and on the two orthogonal Pauli axes $\hat{x}\cdot\vec{\sigma}$, $\hat{t}\cdot\vec{\sigma}$ as multiplication by $\Lambda(\frac{1+r}{2}, \frac{1-r}{2})^{-1} = \frac{1}{r}\ln\frac{1+r}{1-r} = \frac{2\artanh(r)}{r}$, giving $M_{\sigma_\infty} = \mathrm{diag}(M_\perp, M_\parallel, M_\perp)$ and~\eqref{eq:rho-m}. Conjugating the $(y,z)$ matrix $M_L = \begin{psmallmatrix}\gamma_2 & 2\Omega\\ -2\Omega & \gamma_1\end{psmallmatrix}$ by the orthonormal rotation $R = [\hat{n}\; \hat{t}]$ yields~\eqref{eq:ob-Lrot} (certified in Lean~\texttt{thm12}), and similarity by $\mathrm{diag}(M_\parallel^{1/2}, M_\perp^{1/2})$ gives $A_{yz}$.
+
+(ii) Set $\gamma_\phi = 0$, so $\gamma_2 = \frac{1}{2}\gamma_1 =: h > 0$ ($\gamma_1 = 2h$). By~\eqref{eq:ob-Lrot} (Lean~\texttt{thm14}--\texttt{thm16}), the shifted symmetric matrix $H_{A,yz} - h I_2$ has exact trace $h > 0$ and exact cleared-denominator determinant
+\begin{equation}
+\label{eq:gp0-det}
+4\rho_m^2(h^2+4\Omega^2)^2 \det(H_{A,yz} - h I_2)
+= 16\Omega^2(\rho_m - 1)(\rho_m + 1)(h^2 + 2\Omega^2 - 2\Omega^2\rho_m)(h^2 + 2\Omega^2 + 2\Omega^2\rho_m).
+\end{equation}
+To prove $H_{A,yz} > h I_2$ strictly for every $\Omega \neq 0$ and every $\eta \in (0, 1]$, set $x := 2\Omega^2/h^2 > 0$. By~\eqref{eq:ob-ness} and $\eta \le 1$ (Lean~\texttt{thm17}, \texttt{thm20}),
+\[
+r^2 = \eta^2\,\frac{h^2(h^2 + 4\Omega^2)}{(h^2 + 2\Omega^2)^2} \;\le\; \frac{1 + 2x}{(1 + x)^2} = 1 - \frac{x^2}{(1 + x)^2} \quad\Longrightarrow\quad \frac{1}{1 - r^2} \;\le\; \Bigl(1 + \frac{1}{x}\Bigr)^2.
+\]
+Since $\frac{\artanh(r)}{r} = \sum_{k=0}^\infty \frac{r^{2k}}{2k+1} > 1$ strictly for every $r \in (0, 1)$, we obtain the strict chain
+\[
+1 \;<\; \rho_m^2(r) \;=\; \frac{1}{1-r^2}\cdot\frac{r}{\artanh(r)} \;<\; \frac{1}{1-r^2} \;\le\; \Bigl(1 + \frac{1}{x}\Bigr)^2 \;=\; \Bigl(\frac{h^2 + 2\Omega^2}{2\Omega^2}\Bigr)^2,
+\]
+so $1 < \rho_m < \frac{h^2+2\Omega^2}{2\Omega^2}$ (Lean~\texttt{thm18}--\texttt{thm19}). Hence every factor of~\eqref{eq:gp0-det} is strictly positive, proving $\lambda_{\min}(H_{A,yz}) > h = \gamma_2$ strictly and therefore $\aloc = \min(\gamma_2, \lambda_{\min}(H_{A,yz})) \equiv \gamma_2 = \frac{\gamma_\downarrow+\gamma_\uparrow}{2}$ identically for all $\Omega \in \R$! (At $\eta = 0$, $\rho_m = 1$ and $H_{A,yz} = \mathrm{diag}(h, 2h) \ge h I_2$ directly.) For $T = 0, \gamma_\phi = 0$ as $\Omega \to 0^+$, $1 - r^2 \sim \frac{4\Omega^2}{h^2}$ and $\artanh(r) \sim \ln(h/\Omega)$, giving $\rho_m \sim \frac{h}{2\Omega\sqrt{\ln(h/\Omega)}}$, $H_{nt} \sim \frac{h}{\sqrt{\ln(h/\Omega)}} \to 0$, and $\lambda_-(\operatorname{Curv}_{yz}) = h + \Theta(\frac{1}{\ln(h/\Omega)}) > h$, which locks $\kbkm = \min(h, \lambda_-(\operatorname{Curv}_{yz})) \equiv h = \frac{1}{2}\gamma_\downarrow$ on the exact flat plateau $(0, \Omega_{\mathrm{plat}}]$ (certified in exact $\Q$ in Suite~2 at $\Omega = \frac{1}{4}\gamma_\downarrow$).
+
+(iii) As $|\Omega| \to \infty$, $r = \frac{\eta\gamma_1}{2|\Omega|} + O(\Omega^{-3}) \to 0$, so $M_\parallel = 2(1 + r^2 + O(r^4))$, $M_\perp = 2(1 + \frac{1}{3}r^2 + O(r^4))$, and
+\begin{equation}
+\label{eq:rho-m-taylor}
+\rho_m(r) = \sqrt{\frac{1+r^2+O(r^4)}{1+\frac{1}{3}r^2+O(r^4)}} = 1 + \frac{1}{3}r^2 + O(r^4) \;\Longrightarrow\; \rho_m - \rho_m^{-1} = \frac{2}{3}r^2 + O(r^4) = \frac{\eta^2\gamma_1^2}{6\Omega^2} + O(\Omega^{-4})
+\end{equation}
+(Lean~\texttt{thm09}). When $\gamma_1 \neq \gamma_2$, $H_{A,yz} \to \mathrm{diag}(\gamma_2, \gamma_1)$ (up to $O(\Omega^{-1})$) and $\omega = -2\Omega + O(\Omega^{-1})$, so~\eqref{eq:bkm-2x2} yields $\lambda_-(\operatorname{Curv}_{yz}) = \frac{\gamma_1+\gamma_2}{2} - \frac{|\gamma_1-\gamma_2|}{2}\sqrt{1 + \frac{4\Omega^2}{\gamma_1\gamma_2}} + O(\Omega^{-1})$, proving~\eqref{eq:ob-large-Om-generic}.
+
+When $\gamma_2 = \gamma_1 =: \gamma$ ($T_1 = T_2$),~\eqref{eq:ob-Lrot} simplifies identically to $L_{\mathrm{rot}} = \begin{psmallmatrix}\gamma & -2\Omega\\ 2\Omega & \gamma\end{psmallmatrix}$ (Lean~\texttt{thm11}), so
+\[
+H_{A,yz} = \begin{pmatrix} \gamma & -\Omega(\rho_m - \rho_m^{-1}) \\ -\Omega(\rho_m - \rho_m^{-1}) & \gamma \end{pmatrix}, \qquad
+\omega = -\Omega(\rho_m + \rho_m^{-1}).
+\]
+Thus $h_\pm = \gamma \pm \Omega(\rho_m - \rho_m^{-1})$ (giving $\aloc = \gamma - \Omega(\rho_m - \rho_m^{-1}) = \gamma - \frac{\eta^2\gamma^2}{6|\Omega|} + O(|\Omega|^{-3})$ by~\eqref{eq:rho-m-taylor}, proving~\eqref{eq:T1T2-alpha-asymp}), and substituting into~\eqref{eq:bkm-2x2} gives the exact closed-form identity for all $\Omega \in \R$:
+\begin{equation}
+\label{eq:T1T2-exact-curv}
+\kbkm\!\left(\gamma_\downarrow,\gamma_\uparrow,\frac{\gamma}{4},\Omega\right)
+= \gamma - |\Omega|(\rho_m - \rho_m^{-1})\sqrt{1 + \frac{\Omega^2(\rho_m + \rho_m^{-1})^2}{\gamma^2 - \Omega^2(\rho_m - \rho_m^{-1})^2}}.
+\end{equation}
+Notice that for every $\Omega \neq 0$, the product $|\Omega|(\rho_m - \rho_m^{-1}) \cdot |\Omega|(\rho_m + \rho_m^{-1}) = \Omega^2(\rho_m^2 - \rho_m^{-2})$ satisfies, as $|\Omega| \to \infty$,
+\[
+|\Omega|(\rho_m - \rho_m^{-1})\cdot\frac{|\Omega|(\rho_m + \rho_m^{-1})}{\gamma} = \frac{\eta^2\gamma^2}{6|\Omega|}\cdot\frac{2|\Omega|}{\gamma} + O(\Omega^{-2}) = \frac{1}{3}\eta^2\gamma + O(\Omega^{-2}),
+\]
+and expanding~\eqref{eq:T1T2-exact-curv} through $O(\Omega^{-2})$ using $r^2 = \frac{\eta^2\gamma^2}{4\Omega^2 + \gamma^2}$ and $\artanh(r) = r + \frac{r^3}{3} + \frac{r^5}{5} + O(r^7)$ yields~\eqref{eq:T1T2-kappa-asymp} identically (polynomial coefficients verified in Lean~\texttt{thm07}--\texttt{thm10} and certified at $\Omega = 50$ in exact $\Q$ in Suite~2 for both $\eta=1$ below $\frac{2}{3}$ and $\eta=\frac{2}{3}$ above $\frac{46}{45}$). Finally, to prove strict positivity of~\eqref{eq:T1T2-exact-curv} for all $\Omega \neq 0$ and all $\eta \in (0, 1]$, set $d := |\Omega|(\rho_m - \rho_m^{-1}) > 0$ and $w := |\Omega|(\rho_m + \rho_m^{-1}) > 0$, so that $d(d+w) = 2\Omega^2(\rho_m^2 - 1)$. Since $r^2 = \frac{\eta^2\gamma^2}{\gamma^2+4\Omega^2} \le \frac{\gamma^2}{\gamma^2+4\Omega^2}$, we have $\frac{2\Omega^2}{\gamma^2} \le \frac{1-r^2}{2r^2}$, and therefore
+\[
+\frac{d(d+w)}{\gamma^2}
+\;\le\; \frac{1-r^2}{2r^2}\!\left(\frac{r}{(1-r^2)\artanh(r)} - 1\right)
+\;=\; \frac{1}{2} - \frac{\artanh(r) - r}{2r^2\artanh(r)}
+\;<\; \frac{1}{2}
+\qquad (\forall r \in (0, 1)),
+\]
+because $\artanh(r) > r$ on $(0, 1)$. Consequently $d^2 + dw < \frac{1}{2}\gamma^2$, which implies $\gamma^2 - d^2 > \frac{1}{2}\gamma^2 + dw > dw > 0$, hence $\frac{d^2 w^2}{\gamma^2 - d^2} < dw$ and $d^2 + \frac{d^2 w^2}{\gamma^2 - d^2} < d^2 + dw < \frac{1}{2}\gamma^2$. Substituting into~\eqref{eq:T1T2-exact-curv} yields the uniform positive lower bound $\kbkm(\gamma_\downarrow,\gamma_\uparrow,\frac{\gamma}{4},\Omega) = \gamma - \sqrt{d^2 + \frac{d^2 w^2}{\gamma^2 - d^2}} > (1 - \frac{1}{\sqrt{2}})\gamma > 0$ for all $\Omega \in \R$ and all $\eta \in [0,1]$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_bkm_optical_bloch_phase_diagram.pdf}
+\caption{\textbf{Exact Driven Optical Bloch BKM Phase Diagram and Persistent $\frac{1}{3}\eta^2$ Deficit.} \textbf{(a)} Zero-temperature ($T=0, \gamma_\downarrow=1, \gamma_\uparrow=0$) BKM entropic curvature $\kbkm$ and local MLSI $\aloc$ vs.\ Rabi drive $\Omega$: complete NESS faithfulness healing (vs.\ $\kcb\equiv -\infty$~\cite{Eriksson2026C27}), exact $\gamma_\phi=0$ constancy $\aloc \equiv \frac{1}{2}$ with flat plateau $\kbkm \equiv \frac{1}{2}$ up to $\Omega_{\mathrm{plat}} \approx 0.4625$, linear LEP collapse for $\gamma_\phi \neq \frac{1}{4}$, and all-$\Omega$ positivity at $T_1 = T_2$ ($\gamma_\phi = \frac{1}{4}$) saturating at $\frac{2}{3}$. \textbf{(b)} Exact dip-transition law $45 - 48\eta^2 - 5\eta^4 = 0$ along the $T_1 = T_2$ line: $T = 0$ ($\eta = 1 > \eta_{\mathrm{dip}}$) dips strictly below $\frac{2}{3}$ ($\Delta\kappa_{\min} \approx -0.0171$ at $\Omega_{\mathrm{dip}} \approx 0.3247$), whereas $\gamma_\uparrow = \frac{1}{5}$ ($\eta = \frac{2}{3} < \eta_{\mathrm{dip}}$) approaches $\frac{46}{45}$ strictly from above.}
+\label{fig:ob-bkm}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Exact zero-temperature ($T=0, \gamma_\downarrow=1, \gamma_\uparrow=0$) Optical Bloch BKM benchmarks across $\gamma_\phi \in \{0, \frac{1}{4}, \frac{1}{2}\}$ (reproduced by \texttt{scripts/reproduce\_numerics.py}; exact $\Q$ interval certificates in Suite~2 of \texttt{verify\_zero\_float.py}).}
+\label{tab:ob-bkm}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$\Omega$ & $\aloc(\gamma_\phi=0)$ & $\kbkm(\gamma_\phi=0)$ & $\aloc(T_1=T_2)$ & $\kbkm(T_1=T_2)$ & $\aloc(\gamma_\phi=\frac{1}{2})$ & $\kbkm(\gamma_\phi=\frac{1}{2})$ \\
+\midrule
+$0.01$ & $0.500000$ & $+0.500000$ & $0.767413$ & $+0.760807$ & $0.838313$ & $+0.822740$ \\
+$0.25$ & $0.500000$ & $+0.500000$ & $0.702024$ & $+0.650999$ & $0.717073$ & $+0.626498$ \\
+$0.50$ & $0.500000$ & $+0.470205$ & $0.761368$ & $+0.652483$ & $0.749305$ & $+0.558792$ \\
+$1.00$ & $0.500000$ & $+0.085276$ & $0.849987$ & $+0.660722$ & $0.847495$ & $+0.452349$ \\
+$2.00$ & $0.500000$ & $-0.642343$ & $0.918998$ & $+0.664920$ & $0.939763$ & $+0.178214$ \\
+$5.00$ & $0.500000$ & $-2.776710$ & $0.966821$ & $+0.666373$ & $0.988303$ & $-0.907024$ \\
+$500.0$ & $0.500000$ & $-352.8033$ & $0.999667$ & $+0.666667$ & $0.999999$ & $-202.8753$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{remark}[Detuning Symmetry Breaking and Non-Tracial Chiral Polarity Inversion]
+In stark contrast to operator-valued curvature $\kcb(\LL_{\mathrm{OB}})$---which is \emph{identically independent of detuning} ($\partial_\Delta G_2 \equiv 0$, Theorem~4.1(i) of~\cite{Eriksson2026C27})---non-tracial BKM curvature $\kbkm(\LL_{\mathrm{OB}})$ depends strongly on $\Delta$ because detuning alters the NESS purity $r(\Omega,\Delta)$ and hence the BKM metric $M_{\sigma_\infty}$. Furthermore, tilting the dephasing axis to $L_3 = \frac{3}{5}\sigma_z + \frac{4}{5}\sigma_x$ at $T=0$ with $H = t(\sigma_y + \sigma_z)$ produces \emph{chiral polarity inversion}: at moderate drive $t = 0.5$, NESS-purity asymmetry favors $-H$ ($\kbkm(-0.5H) \approx +0.248 > +0.146 \approx \kbkm(+0.5H)$), whereas at strong drive $t = 20$ ($\sigma_\infty \to \frac{1}{2}I_2$), the asymptotic tracial hyperbolic commutator reverses the polarity ($\kbkm(+20H) \approx -27.93 > -28.58 \approx \kbkm(-20H)$).
+\end{remark}
+
+% =========================================================================
+\section{Global-vs.-Local Bloch-Ball Separation and Five-Way Zero-Temperature Hierarchy}
+\label{sec:global-separation}
+% =========================================================================
+
+Theorem~\ref{thm:ob-bkm}(iii)(b) proves that at the isotropic $T_1 = T_2$ point, the \emph{local} NESS BKM curvature $\kbkm^{\mathrm{loc}}(\Omega)$ remains strictly positive for every $\Omega \in \R$ even at zero temperature $T = 0$. A fundamental question in quantum functional inequalities~\cite{CarlenMaas2017,DattaRouze2020,GaoRouze2022} is whether positivity of the local entropic Hessian at $\sigma_\infty$ lifts to global entropic convexity $\kglob(\Omega) > 0$ on the entire state space $\mathcal{S}_+(M_2(\C))$. We prove that the answer is sharply \emph{no} for large $|\Omega|$, revealing an exact five-way zero-temperature separation.
+
+\begin{theorem}[Global Bloch-Ball Entropic Collapse, Exact Global MLSI Limit, and Five-Way $T=0$ Separation]
+\label{thm:five-way}
+Consider the driven Optical Bloch semigroup~\eqref{eq:ob-schrodinger} on the isotropic $T_1 = T_2$ line ($\gamma_1 = \gamma_2 =: \gamma$, $\gamma_\phi = \frac{\gamma}{4}$, $\Delta = 0$) with thermal bias $\eta \in (0, 1]$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \textbf{Exact Large-$|\Omega|$ Global Collapse Law:} Fix any interior Bloch state $\rho = \frac{1}{2}(I_2 + r\sin\theta\,\sigma_y + r\cos\theta\,\sigma_z)$ with $r \in (0, 1)$ and $\theta \in [0, 2\pi)$. As $\Omega \to +\infty$, the $O(\Omega^2)$ term in $-\frac{d}{dt} I(\rho_t)$ cancels identically, $I(\rho)$ converges to the positive $O(1)$ limit
+\begin{equation}
+\label{eq:I-inf-bloch}
+I_\infty(r, \theta) \;:=\; \lim_{\Omega\to+\infty} I(\rho) \;=\; \gamma\Bigl(r\artanh(r) - \eta\bigl(\artanh(r) - r\bigr)\cos\theta\Bigr) \;>\; 0,
+\end{equation}
+and the global entropic convexity ratio diverges linearly as
+\begin{equation}
+\label{eq:global-collapse-slope}
+\lim_{\Omega\to+\infty} \frac{-\frac{d}{dt}\big|_{t=0} I(e^{t\LL^*}\rho)}{2\Omega\,I(\rho)} \;=\; \frac{\eta\bigl(\artanh(r) - r\bigr)\sin\theta}{r\artanh(r) - \eta\bigl(\artanh(r) - r\bigr)\cos\theta}.
+\end{equation}
+In particular, on the equatorial witness $\rho = \frac{1}{2}(I_2 - r\sigma_y)$ ($\theta = -\frac{\pi}{2}$), the slope is $-\eta\frac{\artanh(r)-r}{r\artanh(r)} < 0$, which approaches $-\eta$ as $r \to 1^-$, proving unconditionally that for every finite temperature ($\eta > 0$),
+\begin{equation}
+\label{eq:kglob-neg-inf}
+\limsup_{|\Omega|\to\infty} \frac{\kglob(\Omega)}{|\Omega|} \;\le\; -\eta \;<\; 0.
+\end{equation}
+
+\item \textbf{Exact Zero-Temperature Global MLSI Limit:} At $T = 0$ ($\eta = 1$, $\gamma = \gamma_\downarrow$), as $|\Omega| \to \infty$ the global MLSI constant converges to the exact strictly positive limit
+\begin{equation}
+\label{eq:aglob-exact}
+\lim_{|\Omega|\to\infty} \aglob\!\left(\gamma_\downarrow, 0, \frac{\gamma_\downarrow}{4}, \Omega\right) \;=\; \frac{\gamma_\downarrow}{2\ln 2} \;\approx\; 0.721348\,\gamma_\downarrow \;>\; 0.
+\end{equation}
+
+\item \textbf{Five-Way Zero-Temperature Separation and Exact $\Q$ Witness:} At $T = 0, T_1 = T_2$ ($\gamma_\downarrow = 1, \gamma_\uparrow = 0, \gamma_\phi = \frac{1}{4}$), the five fundamental curvature and entropy-decay invariants obey the strict asymptotic five-way separation
+\begin{equation}
+\label{eq:five-way-chain}
+\begin{aligned}
+-\infty = \kcb &\;<\; \kglob(\Omega) \le -\Omega + O(1) \;<\; 0 \\
+&\;<\; \frac{2}{3} = \lim_{|\Omega|\to\infty}\kbkm^{\mathrm{loc}}
+\;<\; \frac{1}{2\ln 2} = \lim_{|\Omega|\to\infty}\aglob
+\;<\; 1 = \lim_{|\Omega|\to\infty}\aloc.
+\end{aligned}
+\end{equation}
+Moreover, at finite drive $\Omega = 5$, the explicit Pythagorean rational state $\rho_* = \frac{1}{2}(I_2 - \frac{12}{25}\sigma_y + \frac{16}{25}\sigma_z)$ ($r = \frac{4}{5}$) is certified in zero-float exact $\Q$ interval arithmetic (Suite~3 of \texttt{verify\_zero\_float.py}) to satisfy $\frac{-dI/dt}{2I}(\rho_*) < -\frac{1}{2} < 0 < \frac{66}{100} < \kbkm^{\mathrm{loc}}(5)$ (numerically $-0.5098 < 0 < +0.6664$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $\rho = \frac{1}{2}(I_2 + r_y\sigma_y + r_z\sigma_z)$ with $r_y = r\sin\theta$, $r_z = r\cos\theta$, at $T_1 = T_2$ the Bloch components of $\LL^*(\rho) = \frac{1}{2}(\ell_y\sigma_y + \ell_z\sigma_z)$ and $(\LL^*)^2(\rho) = \frac{1}{2}(\ell_{2y}\sigma_y + \ell_{2z}\sigma_z)$ are
+\[
+\ell_y = -\gamma r_y - 2\Omega r_z, \qquad \ell_z = 2\Omega r_y - \gamma r_z + \eta\gamma, \qquad
+\ell_{2y} = -\gamma\ell_y - 2\Omega\ell_z, \qquad \ell_{2z} = 2\Omega\ell_y - \gamma\ell_z.
+\]
+Writing $\log\rho = c_0 I_2 + \artanh(r)(\sin\theta\,\sigma_y + \cos\theta\,\sigma_z)$ and expanding $\log\sigma_\infty = -\ln 2\,I_2 - \frac{\eta\gamma}{2\Omega}\sigma_y + \frac{\eta\gamma^2}{4\Omega^2}\sigma_z + O(\Omega^{-3})$ gives $I(\rho) = -\bigl(\ell_y(\artanh(r)\sin\theta + \frac{\eta\gamma}{2\Omega}) + \ell_z(\artanh(r)\cos\theta - \frac{\eta\gamma^2}{4\Omega^2})\bigr) + O(\Omega^{-1})$. The $O(\Omega)$ terms $-2\Omega r_z \artanh(r)\sin\theta + 2\Omega r_y \artanh(r)\cos\theta$ cancel identically, leaving $I_\infty(r,\theta) = \gamma(r\artanh(r) - \eta(\artanh(r)-r)\cos\theta)$ (note $\ell_y \cdot \frac{\eta\gamma}{2\Omega} = -2\Omega r_z \cdot \frac{\eta\gamma}{2\Omega} + O(\Omega^{-1}) = -\eta\gamma r\cos\theta$, contributing $+\eta\gamma r\cos\theta$ to $I(\rho)$!), which is strictly positive on $r \in (0,1)$ since $r\artanh(r) - (\artanh(r)-r) = r - (1-r)\artanh(r) > 0$.
+
+Next, differentiating $I(\rho_t) = -\Tr[\LL^*(\rho_t)(\log\rho_t - \log\sigma_\infty)]$ gives
+\[
+-\frac{d}{dt}\Big|_{t=0} I(\rho_t) = \Tr\bigl((\LL^*)^2(\rho)(\log\rho - \log\sigma_\infty)\bigr) + \Tr\bigl(\LL^*(\rho)\,J_\rho^{-1}(\LL^*(\rho))\bigr).
+\]
+Projecting $(\ell_y, \ell_z)$ onto the radial and tangential unit vectors $\hat{u}_r = (\sin\theta,\cos\theta)$ and $\hat{u}_t = (-\cos\theta,\sin\theta)$ yields $\ell_\parallel = -\gamma r + \eta\gamma\cos\theta = O(1)$ and $\ell_\perp = 2\Omega r + \eta\gamma\sin\theta$, so the second term equals $\frac{\ell_\parallel^2}{1-r^2} + \frac{\artanh(r)}{r}\ell_\perp^2 = 4\Omega^2 r\artanh(r) + 4\Omega\eta\gamma\artanh(r)\sin\theta + O(1)$. In the first term, $\ell_{2y} = -4\Omega^2 r_y + (4\gamma r_z - 2\eta\gamma)\Omega + O(1)$ and $\ell_{2z} = -4\Omega^2 r_z - 4\gamma r_y\Omega + O(1)$, so its $O(\Omega^2)$ part $-4\Omega^2(r_y^2+r_z^2)\frac{\artanh(r)}{r} = -4\Omega^2 r\artanh(r)$ cancels the second term's $O(\Omega^2)$ part \emph{identically} (Lean~\texttt{thm21}). Collecting all $O(\Omega)$ terms from both parts yields (Lean~\texttt{thm22}--\texttt{thm23})
+\begin{align*}
+-\frac{d}{dt}\Big|_{t=0} I(\rho_t)
+&= \Bigl((4\gamma r_z - 2\eta\gamma)\artanh(r)\sin\theta - 4\gamma r_y\artanh(r)\cos\theta \\
+&\qquad\quad - 2\eta\gamma r_y + 4\eta\gamma\artanh(r)\sin\theta\Bigr)\Omega + O(1)
+= 2\eta\gamma\bigl(\artanh(r) - r\bigr)\sin\theta\cdot\Omega + O(1).
+\end{align*}
+Dividing by $2\Omega I(\rho) = 2\Omega I_\infty(r,\theta) + O(1)$ proves~\eqref{eq:global-collapse-slope}. Since $\artanh(r) > r$ on $(0,1)$, setting $\theta = -\frac{\pi}{2}$ and letting $r \to 1^-$ gives $\frac{\artanh(r)-r}{r\artanh(r)} \to 1$, establishing~\eqref{eq:kglob-neg-inf}.
+
+(ii) As $|\Omega| \to \infty$ at $T=0, T_1=T_2$ ($\sigma_\infty \to \frac{1}{2}I_2$), for any Bloch state $\rho = \frac{1}{2}(I_2 + r\vec{u}\cdot\vec{\sigma})$ ($|\vec{u}|=1$, $u_z = \cos\theta$), $2 D(\rho\|\sigma_\infty) \to 2 D_\infty(r) := (1+r)\ln(1+r) + (1-r)\ln(1-r) = 2\int_0^r \artanh(s)\,ds$, while $I(\rho) \to \gamma_\downarrow\bigl(r\artanh(r) - (\artanh(r)-r)\cos\theta\bigr) \ge \gamma_\downarrow\bigl(r - (1-r)\artanh(r)\bigr)$ with equality at $\cos\theta = 1$. Consider $f(r) := r - (1-r)\artanh(r) - \frac{1}{\ln 2}\int_0^r \artanh(s)\,ds$ on $[0, 1]$. Direct differentiation gives $f(0) = f(1) = 0$, $f'(0) = 0$, and
+\[
+f'(r) = \Bigl(1 - \frac{1}{\ln 2}\Bigr)\artanh(r) + \frac{r}{1+r}, \qquad
+f''(r) = \frac{\bigl(2 - \frac{1}{\ln 2}\bigr) - \frac{1}{\ln 2}\,r}{(1-r)(1+r)^2}.
+\]
+Because the numerator of $f''(r)$ is strictly decreasing linear from $2 - \frac{1}{\ln 2} \approx +0.557 > 0$ at $r=0$ to $2 - \frac{2}{\ln 2} \approx -0.885 < 0$ at $r=1$, $f''(r)$ changes sign exactly once on $(0,1)$ from $+$ to $-$. Hence $f(r) > 0$ strictly for all $r \in (0,1)$, proving $\inf_{\rho\neq \frac{1}{2}I_2} \frac{I_\infty(\rho)}{2 D_\infty(\rho)} = \lim_{r\to 1^-}\frac{r-(1-r)\artanh(r)}{(1+r)\ln(1+r)+(1-r)\ln(1-r)} = \frac{\gamma_\downarrow}{2\ln 2}$! (Uniformity in $\Omega$ near $\sigma_\infty$ follows from $\aloc(\Omega) \to \gamma_\downarrow > \frac{\gamma_\downarrow}{2\ln 2}$.)
+
+(iii) Combining $\kcb = -\infty$ (Theorem~4.1(iii) of~\cite{Eriksson2026C27}),~\eqref{eq:kglob-neg-inf},~\eqref{eq:T1T2-kappa-asymp} at $\eta=1$,~\eqref{eq:aglob-exact},~\eqref{eq:T1T2-alpha-asymp}, and the elementary inequality $\frac{2}{3} < \frac{1}{2\ln 2} < 1$ (from $\frac{69}{100} < \ln 2 < \frac{7}{10}$, Lean~\texttt{thm13} and \texttt{thm32}) yields~\eqref{eq:five-way-chain}. The finite-$\Omega=5$ Pythagorean witness $\rho_*$ is certified in zero-float exact $\Q$ in Suite~3 of \texttt{verify\_zero\_float.py}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_global_separation_and_tau_diode.pdf}
+\caption{\textbf{Five-Way Zero-Temperature Separation and Exact Positive-Curvature $R_+^*(3)=6$ Qutrit Diode.} \textbf{(a)} Strict five-way separation at $T=0, T_1=T_2$ ($\gamma_\downarrow=1, \gamma_\phi=\frac{1}{4}$): $\kcb \equiv -\infty$, global Bloch-ball witness $\rho_* = \frac{1}{2}(I_2-\frac{12}{25}\sigma_y+\frac{16}{25}\sigma_z)$ collapsing linearly to $-\infty$ (exact $\Q$-certified at $\Omega=5$: $-0.510 < 0 < +0.666$), local NESS curvature $\kbkm^{\mathrm{loc}} \to \frac{2}{3}$, global MLSI limit $\frac{1}{2\ln 2} \approx 0.7213$, and local MLSI $\aloc \to 1$. \textbf{(b)} Direct $24\times 24$ Hermitian-jump $\tau$-Cauchy--Bochner anharmonic qutrit ($H = t\,\mathrm{diag}(0,1,5)$) for $\tau \in \{\frac{1}{2}, 1, 2\}$: every $\tau > 0$ achieves \emph{exact} $R = 6$, while $\tau = 1$ ($\kappa_0 = +2.00 > 0$) realizes a positive-curvature $R=6$ diode flipping sign from $\kcb(+2H) = +1.43 > 0$ to $\kcb(-2H) = -0.07 < 0$.}
+\label{fig:global-and-tau}
+\end{figure}
+
+% =========================================================================
+\section{Exact Positive-Curvature \texorpdfstring{$\tau$}{tau}-Cauchy--Bochner Chiral Diode Law}
+\label{sec:tau-bochner}
+% =========================================================================
+
+We now resolve Open Frontier~2 of~\cite{Eriksson2026C27} completely for every Hilbert-space dimension $N \ge 2$. Recall from Theorem~3.1 of~\cite{Eriksson2026C27} that for any GKSL generator $\LL_H = i[H,\cdot] + \LL_0$ on $\MM$ with positive-definite dissipator covariance matrix $\widehat{G}_1 = \frac{1}{2}\sum_\alpha g_\alpha c_\alpha c_\alpha^* > 0$, the asymptotic chiral rectification ratio $\Rch(\LL_0, H) := \max\bigl(\frac{\lambda_{\max}(\widetilde{S})}{|\lambda_{\min}(\widetilde{S})|}, \frac{|\lambda_{\min}(\widetilde{S})|}{\lambda_{\max}(\widetilde{S})}\bigr)$ (where $\widetilde{S} = \widehat{G}_1^{-1/2}\widehat{G}_2^{\mathrm{coh}}\widehat{G}_1^{-1/2}$ and $\widehat{G}_2^{\mathrm{coh}} = \frac{1}{2}[D_H, \widehat{G}_1]$) satisfies the sharp universal Dual Bohr--Bochner bound $\Rch(\LL_0, H) \le N(N-1)$. Define the \emph{positive-curvature chiral diode ceiling}
+\begin{equation}
+\label{eq:R-plus-star}
+\begin{aligned}
+R_+^*(N) \;:=\; \sup\bigl\{\Rch(\LL_0, H) :\;& \LL_0 \text{ detailed-balance Hermitian-jump GKSL on }\MM,\\
+&\kcb(\LL_0) > 0,\; H \in \Herm(\MM)\bigr\}.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Exact Positive-Curvature $\tau$-Cauchy--Bochner Chiral Diode Law: $R_+^*(N) = N(N-1)$]
+\label{thm:tau-bochner}
+For every $N \ge 2$, let $H = \mathrm{diag}(E_1,\dots,E_N) \in \Herm(\MM)$ be any Golomb-ruler Hamiltonian whose $\binom{N}{2}$ positive Bohr frequencies $\{|E_i - E_j| : i < j\}$ are pairwise distinct (so $b(H) = \binom{N}{2}$ and the minimal Bohr gap $\Delta_{\min}(H) := \min_{p\neq q} |\mu_q - \mu_p| > 0$ on the $(k = N(N-1)+1)$-element symmetric Bohr set $\mathcal{S} = \{0\} \cup \{\pm(E_i - E_j) : i < j\}$). For any coherence-time scale $\tau > 0$, define the \emph{$\tau$-Cauchy--Bochner kernel} $A(\tau) \in \Herm_k(\C)$ by
+\begin{equation}
+\label{eq:tau-bochner-kernel}
+A_{pq}(\tau) \;:=\; \frac{1}{1 + i\tau(\mu_q - \mu_p)} \;=\; \frac{1}{\tau}\int_0^\infty e^{-t/\tau} e^{i(\mu_p - \mu_q)t}\,dt \qquad (p, q \in \{1,\dots,k\}).
+\end{equation}
+Let $\LL_0(\tau)$ be the detailed-balance Hermitian-jump GKSL generator on $\MM$ whose dissipator covariance matrix equals $\widehat{G}_1(\tau) = A(\tau) \oplus I_{N-2}$ on $\mathcal{S} \oplus \mathcal{S}^\perp$ (with $\mathcal{S}^\perp$ spanned by the remaining $N-2$ Cartan generators). Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \textbf{Exact $\tau$-Invariant Saturation of the Bohr--Bochner Ceiling:} For \emph{every} $\tau > 0$, $A(\tau) > 0$ strictly, $A_{\mathrm{real}}(\tau) \in \mathrm{Sym}_k^+(\R)$ is realized by $k + (N-2) = N^2 - 1$ finite-rate Hermitian jump operators (100\% rational in $\Q(i)$ whenever $\spec(H) \subset \Q$ and $\tau \in \Q_+$), and
+\begin{equation}
+\label{eq:tau-rank1}
+\begin{aligned}
+A(\tau) - 2\tau\,\widehat{G}_2^{\mathrm{coh}}(\tau) &= J_k \quad\Longrightarrow \\
+\spec\bigl(\widetilde{S}(\tau)\bigr) &= \Bigl\{-\frac{N(N-1)}{2\tau}\text{ (mult }1\text{)},\; 0\text{ (mult }N-2\text{)},\; +\frac{1}{2\tau}\text{ (mult }N(N-1)\text{)}\Bigr\},
+\end{aligned}
+\end{equation}
+so $\Rch\bigl(\LL_0(\tau), H\bigr) = N(N-1)$ \emph{identically for every $\tau > 0$}.
+
+\item \textbf{Strict Positivity of Undriven Curvature for Large $\tau$ and $R_+^*(N) = N(N-1)$:} As $\tau \to \infty$,
+\begin{equation}
+\label{eq:tau-frobenius}
+\bigl\|\widehat{G}_1(\tau) - I_{N^2-1}\bigr\|_F^2 \;=\; \sum_{p \neq q} \frac{1}{1 + \tau^2(\mu_q - \mu_p)^2} \;\le\; \frac{k(k-1)}{\tau^2 \Delta_{\min}(H)^2} \;\longrightarrow\; 0,
+\end{equation}
+so $\LL_0(\tau)$ converges in operator norm to the $SU(N)$-invariant depolarizing generator $2N\LL_{\mathrm{dep}}$ whose undriven completely bounded curvature is $\kcb(2N\LL_{\mathrm{dep}}) = 2N(\frac{1}{2}+\frac{1}{N^2}) = N + \frac{2}{N} > 0$. By continuity of the minimal generalized eigenvalue of $(G_2(\LL_0(\tau)), G_1(\LL_0(\tau)))$ around $G_1(2N\LL_{\mathrm{dep}}) > 0$, there exists a finite threshold $\tau_0(H) < \infty$ such that for \emph{every} $\tau > \tau_0(H)$,
+\[
+\kcb\bigl(\LL_0(\tau)\bigr) \;>\; 0 \qquad\text{and}\qquad \Rch\bigl(\LL_0(\tau), H\bigr) \;=\; N(N-1) \quad\text{simultaneously!}
+\]
+Consequently, $R_+^*(N) = N(N-1)$ \emph{exactly} for every $N \ge 2$ (attained, not merely approached, at finite rational $\tau$ with strictly positive undriven curvature).
+
+\item \textbf{Explicit All-Rational $\Q(i)$ $24\times 24$ Qutrit $R=6$ Positive-Curvature Diode ($\tau = 1, 2$):} For the anharmonic qutrit $H = \mathrm{diag}(0, 1, 5)$ ($N = 3$, $\mathcal{S} = \{0, \pm 1, \pm 4, \pm 5\}$), direct $24\times 24$ exact $\Q(i)$ Hermitian Bunch--Kaufman inertia (Suite~5 of \texttt{verify\_zero\_float.py}) certifies:
+\begin{itemize}[leftmargin=1.5em]
+\item At $\tau = 1$: exact $R = 6$ ($\spec(S_{\mathrm{full}}) = \{-\frac{1}{2}^{\times 18}, 0^{\times 3}, +3^{\times 3}\}$), strictly positive undriven curvature $\kcb(\LL_0(1)) > \frac{19}{10}$ (numerically $+1.9993$), and a finite-drive sign-flip chiral diode $\kcb(+2H) > +1 > 0 > \kcb(-2H)$ (numerically $+1.4338$ vs.\ $-0.0742$);
+\item At $\tau = 2$: exact $R = 6$ ($\spec(S_{\mathrm{full}}) = \{-\frac{1}{4}^{\times 18}, 0^{\times 3}, +\frac{3}{2}^{\times 3}\}$) and $\kcb(\LL_0(2)) > 3$ (numerically $+3.1715$, approaching the $w_0=\sqrt{2}$-rescaled isotropic limit $\approx 3.78$ as $\tau \to \infty$, compared with $N+\frac{2}{N} = \frac{11}{3}$ for the unrescaled $w_0=1$ kernel).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For any $\tau > 0$ and any nonzero $v \in \C^k$, $\langle v, A(\tau) v\rangle = \frac{1}{\tau}\int_0^\infty e^{-t/\tau}\bigl|\sum_p v_p e^{-i\mu_p t}\bigr|^2\,dt > 0$ because the exponentials $\{e^{-i\mu_p t}\}_{p=1}^k$ with distinct frequencies $\{\mu_p\}$ are linearly independent on $(0,\infty)$ (for $N=2$, Lean~\texttt{thm30} additionally certifies the exact determinant $\det A(\tau) = \frac{4\tau^6}{(1+\tau^2)^2(1+4\tau^2)} > 0$ for all $\tau > 0$). By~\eqref{eq:tau-bochner-kernel} and $(\widehat{G}_2^{\mathrm{coh}})_{pq} = \frac{i}{2}(\mu_p - \mu_q)A_{pq}(\tau)$, we have (Lean~\texttt{thm25})
+\[
+\bigl(A(\tau) - 2\tau\,\widehat{G}_2^{\mathrm{coh}}(\tau)\bigr)_{pq} = \bigl(1 + i\tau(\mu_q - \mu_p)\bigr) A_{pq}(\tau) = 1 \quad\Longrightarrow\quad A(\tau) - 2\tau\,\widehat{G}_2^{\mathrm{coh}}(\tau) = J_k.
+\]
+Conjugating by $A(\tau)^{-1/2}$ gives $\widetilde{S}(\tau)|_{\mathcal{S}} = \frac{1}{2\tau}(I_k - A(\tau)^{-1/2} J_k A(\tau)^{-1/2})$, which is a rank-1 negative perturbation of $\frac{1}{2\tau} I_k$ with trace zero, hence exact spectrum $\frac{1}{2\tau}\{-r, +1^{\times r}\}$ where $r = k - 1 = N(N-1)$ (Lean~\texttt{thm26}). Therefore $\Rch(\LL_0(\tau), H) = \frac{r/(2\tau)}{1/(2\tau)} = N(N-1)$ independently of $\tau > 0$. Because $\mathcal{S} = -\mathcal{S}$, passing to the Hermitian $\mathfrak{su}(N)$ basis renders $A_{\mathrm{real}}(\tau) \in \mathrm{Sym}_k^+(\R)$, realized via $LDL^T$ by Hermitian jumps; rescaling the $\mu = 0$ row by $w_0 = \sqrt{2}$ eliminates all irrationalities while preserving~\eqref{eq:tau-rank1} (as in Theorem~3.1(iii) of~\cite{Eriksson2026C27}).
+
+(ii) For every $p \neq q$, $|A_{pq}(\tau)|^2 = (1 + \tau^2(\mu_q-\mu_p)^2)^{-1} \le (\tau^2\Delta_{\min}(H)^2)^{-1}$ (Lean~\texttt{thm27}), proving~\eqref{eq:tau-frobenius}. Because $\widehat{G}_1(\tau)$ determines the Hermitian-jump GKSL generator $\LL_0(\tau)(X) = \sum_{a,b} 2(\widehat{G}_1(\tau))_{ab}(B_a X B_b - \frac{1}{2}\{B_a B_b, X\})$ linearly (matching $\widehat{G}_1 = I_{N^2-1} \iff \LL_0 = 2N\LL_{\mathrm{dep}}$ via $\sum_a B_a X B_a = \Tr(X)I_N - \frac{1}{N}X$ and $\sum_a B_a^2 = \frac{N^2-1}{N}I_N$), both $G_1(\LL_0(\tau))$ and $G_2(\LL_0(\tau))$ depend continuously on $\widehat{G}_1(\tau)$. At $\widehat{G}_1 = I_{N^2-1}$, $G_1(2N\LL_{\mathrm{dep}}) = I_{dN} + N\mu^*\mu > 0$ and $\kcb(2N\LL_{\mathrm{dep}}) = N + \frac{2}{N} > 0$ (Lean~\texttt{thm28}), so $\kcb(\LL_0(\tau)) > 0$ for all $\tau > \tau_0(H)$, proving $R_+^*(N) = N(N-1)$!
+
+(iii) Certified directly on the $24\times 24$ qutrit matrices over $\Q(i)$ in Suite~5 (with Golomb ququart $R = 12$ witnesses for $\tau \in \{1, 2, 5\}$ certified in Suite~4) and tabulated in Table~\ref{tab:tau-diode}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Direct $24\times 24$ Hermitian-jump $\tau$-Cauchy--Bochner anharmonic qutrit ($H = \mathrm{diag}(0,1,5)$) vs.\ $\tau$: exact $R = 6$ for every $\tau > 0$ with transition to strictly positive undriven curvature $\kappa_0 > 0$ and sign-flip diode at $\tau = 1$ ($\tau=1,2$ certified in exact $\Q(i)$ via Suite~5; decimal rows reproduced by \texttt{scripts/reproduce\_numerics.py}).}
+\label{tab:tau-diode}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\tau$ & Exact $\Rch$ & $\kcb(\LL_0(\tau))$ & $\kcb(+2H)$ & $\kcb(-2H)$ & Certified property \\
+\midrule
+$0.5$ & $6$ & $-0.23786$ & $-1.32003$ & $-5.29738$ & Negative $\kappa_0$ (Cycle~27 baseline) \\
+$1.0$ & $6$ & $+1.99930$ & $+1.43378$ & $-0.07418$ & Exact $\Q(i)$: $\kappa_0 > \frac{19}{10}$, $\kcb(+2H) > +1 > 0 > \kcb(-2H)$ \\
+$2.0$ & $6$ & $+3.17147$ & $+2.95992$ & $+2.65415$ & Exact $\Q(i)$: $\kappa_0 > 3$, exact $R = 6$ \\
+$3.0$ & $6$ & $+3.52419$ & $+3.38565$ & $+3.25195$ & Monotone approach toward $SU(3)$ depolarizing limit \\
+$5.0$ & $6$ & $+3.71638$ & $+3.64582$ & $+3.60260$ & High-$\kappa_0$, exact $R = 6$ \\
+$10.0$ & $6$ & $+3.76815$ & $+3.75063$ & $+3.74485$ & Near-isotropic depolarizing limit, exact $R = 6$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% =========================================================================
+\section{Verification Architecture and Open Frontiers}
+\label{sec:verification}
+% =========================================================================
+
+All formal proofs, exact rational certificates, and numerical benchmarks are archived in our public MIT repository (\url{https://github.com/lluiseriksson/bkm-entropic-curvature-optical-bloch-chiral-diodes}) under a strict three-layer architecture:
+\begin{enumerate}[label=\textbf{Layer \arabic*:},leftmargin=4.8em]
+\item \textbf{Standalone Zero-Mathlib Lean~4.36.0} (\path{lean/BkmEntropicCurvatureChiralDiodes.lean}): 32~non-tautological theorems (\texttt{thm01}--\texttt{thm32}) importing only \texttt{Init}, compiled with \path{-DwarningAsError=true} (0~\texttt{sorry}, 0~warnings, 0~custom axioms). This layer formally certifies the cleared-denominator algebraic, polynomial, and inequality identities underlying Theorems~\ref{thm:universal-bkm}--\ref{thm:tau-bochner}: $2\times 2$ BKM discriminant and strict non-detailed-balance deficit (\texttt{thm01}--\texttt{thm05}), $T_1=T_2$ persistent $\frac{1}{3}\eta^2$ limit and dip polynomial $45-48\eta^2-5\eta^4$ (\texttt{thm06}--\texttt{thm13}), $\gamma_\phi=0$ determinant factorization and purity bound proving $\aloc \equiv \frac{\gamma_\downarrow+\gamma_\uparrow}{2}$ (\texttt{thm14}--\texttt{thm20}), global Bloch-ball $O(\Omega^2)$ cancellation and $O(\Omega)$ negative collapse identity (\texttt{thm21}--\texttt{thm24}), and $\tau$-Cauchy--Bochner rank-1 identity, off-diagonal decay, all-$\tau$ $N=2$ determinant positivity $\frac{4\tau^6}{(1+\tau^2)^2(1+4\tau^2)}$, and positive-curvature ceiling (\texttt{thm25}--\texttt{thm32}).
+\item \textbf{AST-Audited Zero-Float Exact $\Q(i)$ Suite} (\path{verify/verify_zero_float.py}): 6~self-contained suites operating strictly over Gaussian rationals $\Q(i)$ and exact integer-rounded rational interval arithmetic with 0~floating-point literals, calls, or numeric imports (\texttt{ZERO\_FLOAT\_AST\_CLEAN}). Certifies the BKM Schur-complement correction and hyperbolic commutator identity $\operatorname{Curv}_{\mathrm{BKM}} = H_A + \sinh(\frac{1}{2}\ad_{\log H_A})(K_A)$ (Suite~1); Optical Bloch $T_1=T_2$ dip-transition sign flip and $\gamma_\phi=0$ flat plateau (Suite~2); the $T=0, T_1=T_2, \Omega=5$ local-vs.-global separation on the Pythagorean witness $\rho_* = \frac{1}{2}(I_2-\frac{12}{25}\sigma_y+\frac{16}{25}\sigma_z)$ (Suite~3); all $\tau$-Cauchy--Bochner witnesses $R=2,3,4,6,12$ for $\tau\in\{1,2,5\}$ (Suite~4); and the direct $24\times 24$ positive-curvature $R=6$ qutrit diode at $\tau=1,2$ (Suite~5), generating \path{verify/c28_exact_certificate.json}:
+\begin{center}
+\footnotesize\texttt{ca2f9913e87528c56d63ceb8ccd5c310a024cf83f0f4cb2a46ec5f81573103bd}.
+\end{center}
+\item \textbf{Reproducible Benchmarks and Vector Figures} (\path{scripts/reproduce_numerics.py} and \path{scripts/generate_figures.py}): reproduces every decimal entry in Tables~\ref{tab:ob-bkm}--\ref{tab:tau-diode} and generates Figures~\ref{fig:ob-bkm}--\ref{fig:global-and-tau}.
+\end{enumerate}
+
+\paragraph{Open Frontiers.} Three natural research directions emerge from our results:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item \emph{Higher-Dimensional Non-Tracial BKM Anisotropy Deficits:} Determine whether driven $N$-level thermal Davies semigroups at isotropic relaxation ($T_1 = T_2$) exhibit a universal dimension-dependent persistent BKM deficit $\Delta_{\mathrm{BKM}}(N, \eta)$ analogous to the qubit law $\frac{1}{3}\eta^2\gamma_1$.
+\item \emph{Exact Global MLSI Constants for Driven Non-Detailed-Balance Semigroups:} Establish sharp finite-$\Omega$ global MLSI bounds $\aglob(\LL_{\mathrm{OB}}) \ge c(\gamma_\downarrow,\gamma_\uparrow,\gamma_\phi,\Omega) > 0$ bridging our exact $T=0, T_1=T_2$ large-drive limit $\frac{\gamma_\downarrow}{2\ln 2}$ to small and moderate drives where global entropic convexity $\kglob(\Omega) > 0$ also holds.
+\item \emph{Quantitative $\tau_0(H)$ Thresholds for General $N$-Dimensional Positive-Curvature Diodes:} Derive closed-form sharp lower bounds on the minimal coherence time $\tau_0(H)$ at which $\kcb(\LL_0(\tau))$ crosses zero on Golomb qudits ($N \ge 4$, $R = N(N-1)$), together with multi-scale Goldilocks dephasing manifolds on hypercubes $Q_n(\gamma)$.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{BakryEmery1985}
+D.~Bakry and M.~\'Emery, \emph{Diffusions hypercontractives}, S\'eminaire de Probabilit\'es XIX, Lecture Notes in Math.\ \textbf{1123} (1985), 177--206.
+
+\bibitem{CarlenMaas2017}
+E.~A.~Carlen and J.~Maas, \emph{Gradient flow and entropy inequalities for quantum Markov semigroups with detailed balance}, J.~Funct.\ Anal.\ \textbf{273} (2017), 1810--1869.
+
+\bibitem{DattaRouze2020}
+N.~Datta and C.~Rouz\'e, \emph{Relating relative entropy, optimal transport and Fisher information: a quantum HWI inequality}, Ann.\ Henri Poincar\'e \textbf{21} (2020), 2115--2150.
+
+\bibitem{BrannanGaoJunge2022}
+M.~Brannan, L.~Gao, and M.~Junge, \emph{Complete logarithmic Sobolev inequalities via Ricci curvature bounded below}, Adv.\ Math.\ \textbf{394} (2022), 108129.
+
+\bibitem{GaoRouze2022}
+L.~Gao and C.~Rouz\'e, \emph{Complete entropic inequalities for quantum Markov chains}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{245} (2022), 183--238.
+
+\bibitem{Li2024}
+H.~Li, \emph{Complete Bakry--\'Emery Ricci curvature bounds for finite-dimensional quantum Markov semigroups}, Commun.\ Math.\ Phys.\ (2024).
+
+\bibitem{Eriksson2026C26}
+L.~Eriksson, \emph{Quaternionic Reduction, Chiral Curvature Rectification, the H\"ormander Escape Trichotomy, and the Coherent Quantum Zeno Curvature Deficit for Driven Lindblad Semigroups}, AIRR \textbf{ARR-2026-6CP940BKE88ET8R2} (2026), \url{https://airr.science/papers/ARR-2026-6CP940BKE88ET8R2/}.
+
+\bibitem{Eriksson2026C27}
+L.~Eriksson, \emph{Universal $N$-Fold Factorization, the Dual Bohr--Bochner Chiral Rectification Law, Driven Optical Bloch Curvature, and Goldilocks Over-Dephasing Windows for Non-Detailed-Balance Lindblad Semigroups}, AIRR \textbf{ARR-2026-7DPYW2H7K49S9RB2} (2026), \url{https://airr.science/papers/ARR-2026-7DPYW2H7K49S9RB2/}.
+\end{thebibliography}
+
+\end{document}
